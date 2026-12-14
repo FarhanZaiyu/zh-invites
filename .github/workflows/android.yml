@@ -6,6 +6,9 @@ on:
     branches: [ main ]
     paths: [ 'android/**', '.github/workflows/android.yml' ]
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -62,3 +65,22 @@ jobs:
         with:
           name: ZH-Invites-aab
           path: android/app/build/outputs/bundle/*Release/*.aab
+
+      - name: Collect files with fixed names
+        run: |
+          mkdir -p ../dist
+          cp app/build/outputs/apk/customer/release/*.apk ../dist/ZH-Invites.apk
+          cp app/build/outputs/apk/admin/release/*.apk ../dist/ZH-Invites-Admin.apk
+
+      - name: Publish download links (latest release)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: app-latest
+          name: ZH Invites Android app
+          body: |
+            Customer app: ZH-Invites.apk
+            Admin app: ZH-Invites-Admin.apk
+          make_latest: true
+          files: |
+            dist/ZH-Invites.apk
+            dist/ZH-Invites-Admin.apk
