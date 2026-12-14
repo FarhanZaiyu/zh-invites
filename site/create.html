@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Create your invitation · ZH Invites</title>
+<meta name="theme-color" content="#2a1630">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500;600&family=Noto+Sans+Tamil:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--plum:#2a1630;--plum2:#3d2245;--blush:#f3d9d4;--gold:#d6b06a;--ink:#24151f;--paper:#fbf8f6;--line:#e8dcd8;--ok:#2f7d4f;--err:#b3261e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 Jost,"Noto Sans Tamil",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",serif;font-weight:600;line-height:1.1;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:24px;border:0;background:var(--plum);color:#fff;font-weight:500;cursor:pointer;text-decoration:none}
+.btn.g{background:var(--gold);color:var(--plum)}.btn.o{background:none;border:1.5px solid var(--plum);color:var(--plum)}.btn.w{width:100%}
+.btn:disabled{opacity:.5;cursor:default}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--plum);color:#fff;padding:max(10px,env(safe-area-inset-top)) 14px 0}
+.tb{display:flex;align-items:center;gap:10px;min-height:48px}
+.tb a{color:var(--gold);text-decoration:none;font:600 22px "Cormorant Garamond",serif;margin-inline-end:auto}
+.tb .sv{font-size:13px;opacity:.75}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:0 10px}
+.tabs button{flex:none;min-height:46px;padding:0 14px;border:0;background:none;color:rgba(255,255,255,.65);border-bottom:3px solid transparent;cursor:pointer}
+.tabs button[aria-selected=true]{color:#fff;border-color:var(--gold)}
+.tabs button:disabled{opacity:.35}
+</style>
+<header class="top">
+<div class="tb"><a href="./">ZH Invites</a><span class="sv" id="saved"></span><button class="btn g" id="pvBtn" style="min-height:40px;padding:0 16px">Preview</button></div>
+<nav class="tabs" role="tablist" id="tabs">
+<button role="tab" data-p="mine" aria-selected="false">My invites</button>
+<button role="tab" data-p="design" aria-selected="true">1 Design</button>
+<button role="tab" data-p="details" aria-selected="false">2 Details</button>
+<button role="tab" data-p="more" aria-selected="false">3 Sections</button>
+<button role="tab" data-p="publish" aria-selected="false">4 Publish</button>
+</nav>
+</header>
+
+<style>
+main{max-width:720px;margin:0 auto;padding:18px 14px 120px}
+.pane{display:none}.pane.on{display:block}
+.pane>h2{font-size:30px;margin:6px 0 4px}.lead{margin:0 0 18px;opacity:.75}
+.occ{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
+.occ button{flex:none;min-height:42px;padding:0 14px;border-radius:21px;border:1px solid var(--line);background:#fff;cursor:pointer;white-space:nowrap}
+.occ button[aria-pressed=true]{background:var(--plum);color:#fff;border-color:var(--plum)}
+.tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.tc{position:relative;border-radius:14px;overflow:hidden;background:#ddd;aspect-ratio:3/4.4;border:3px solid transparent;cursor:pointer;padding:0;text-align:start}
+.tc[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 2px var(--plum)}
+.tc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tc .sw{position:absolute;inset:0}
+.tc span{position:absolute;left:0;right:0;bottom:0;padding:26px 10px 10px;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;font-size:14px;line-height:1.3}
+.tc span small{display:block;opacity:.75;font-size:13px}
+.tc em{position:absolute;top:8px;inset-inline-start:8px;background:rgba(255,255,255,.9);color:#333;border-radius:10px;padding:2px 8px;font:500 13px Jost;font-style:normal}
+</style>
+<main>
+<section class="pane" id="p-mine">
+<h2>My invites</h2><p class="lead">Invitations you made on this phone.</p>
+<div id="mineList"></div>
+<button class="btn w" id="newBtn" style="margin-top:14px">Create a new invitation</button>
+</section>
+
+<section class="pane on" id="p-design">
+<h2>Choose a design</h2><p class="lead">Pick the occasion, then a design. You can switch later without losing your text.</p>
+<div class="occ" id="occ"></div>
+<div class="tg" id="tg"></div>
+</section>
+
+<style>
+fieldset{border:0;padding:0;margin:0 0 22px}
+legend{font:600 22px "Cormorant Garamond",serif;margin-bottom:10px;padding:0}
+label.f{display:block;font-size:14px;font-weight:500;margin:0 0 12px}
+label.f input,label.f textarea,label.f select{display:block;width:100%;margin-top:5px;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:16px}
+label.f textarea{min-height:110px;resize:vertical}
+.hint{font-size:13px;opacity:.65;font-weight:400}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.prog{display:grid;gap:8px;margin-bottom:10px}
+.pr{display:grid;grid-template-columns:90px minmax(0,1fr) 44px;gap:6px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px}
+.pr input{min-height:42px;border:1px solid var(--line);border-radius:8px;padding:0 10px;font-size:16px;width:100%}
+.pr .full{grid-column:2/3}
+.pr button{grid-row:1/3;grid-column:3;border:0;background:none;font-size:22px;cursor:pointer;color:var(--err)}
+.add{border:1.5px dashed var(--line);background:none;border-radius:12px;min-height:46px;width:100%;cursor:pointer}
+.cols{display:flex;gap:10px;flex-wrap:wrap}
+.cols input{width:48px;height:48px;border:1px solid var(--line);border-radius:50%;padding:0;cursor:pointer;background:none}
+</style>
+<section class="pane" id="p-details">
+<h2>Your details</h2><p class="lead">Every line below shows on the invite. Sample text is filled in; change anything.</p>
+<form id="df" autocomplete="off">
+<fieldset><legend>Names</legend>
+<label class="f">Opening line<input name="intro" maxlength="120"></label>
+<div class="two"><label class="f" id="laA">Name<input name="a" maxlength="60"></label><label class="f" id="laB">Partner's name<input name="b" maxlength="60"></label></div>
+<label class="f">Invitation line<input name="request" maxlength="160"></label>
+</fieldset>
+<fieldset><legend>Date and place</legend>
+<div class="two"><label class="f">Date<input type="date" name="date" required></label><label class="f">Time<input type="time" name="time"></label></div>
+<label class="f">Venue name<input name="venue" maxlength="120"></label>
+<label class="f">Address<input name="address" maxlength="200"></label>
+<label class="f">Google Maps link <span class="hint">(optional: open the place in Google Maps, tap Share, copy link)</span><input name="map" type="url" inputmode="url" maxlength="400" placeholder="https://maps.app.goo.gl/…"></label>
+<label class="f">Reply-by date<input type="date" name="rsvpBy"></label>
+</fieldset>
+<fieldset><legend>Words</legend>
+<label class="f">Quote, verse or blessing<textarea name="quote" maxlength="400" dir="auto"></textarea></label>
+<label class="f">Translation of the quote <span class="hint">(optional)</span><input name="quoteTr" maxlength="300"></label>
+<label class="f">Quote source <span class="hint">(optional)</span><input name="quoteRef" maxlength="80"></label>
+<label class="f">Welcome letter<textarea name="letter" maxlength="800" dir="auto"></textarea></label>
+</fieldset>
+<fieldset><legend>Programme</legend><div class="prog" id="prog"></div><button type="button" class="add" id="addProg">+ Add a programme item</button></fieldset>
+<fieldset><legend>Dress code</legend>
+<label class="f">Dress code note<input name="dress" maxlength="140"></label>
+<div class="cols" id="cols"></div>
+</fieldset>
+</form>
+</section>
+
+<style>
+.sw2{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px;min-height:56px}
+.sw2 input{appearance:none;width:50px;height:30px;border-radius:15px;background:#d8cfcc;position:relative;cursor:pointer;flex:none;transition:background .2s}
+.sw2 input::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s}
+.sw2 input:checked{background:var(--ok)}.sw2 input:checked::after{transform:translateX(20px)}
+.sw2 small{display:block;opacity:.6;font-size:13px}
+.ph{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.ph div{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:#eee}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph button{position:absolute;top:4px;right:4px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;cursor:pointer}
+.up{display:flex;align-items:center;justify-content:center;min-height:48px;border:1.5px dashed var(--line);border-radius:12px;cursor:pointer}
+.up input{position:absolute;opacity:0;width:1px;height:1px}
+.pre{font-size:13px;background:#fff4dc;border-radius:10px;padding:8px 12px;margin:6px 0 0}
+</style>
+<section class="pane" id="p-more">
+<h2>Sections & language</h2><p class="lead">Turn parts of the invite on or off, and pick the language your guests see first.</p>
+<label class="f">Invitation language<select id="lang"></select></label>
+<p class="hint" style="margin:-6px 0 18px">Guests can also switch language from the invite. Your own text stays as you typed it.</p>
+<div id="shows"></div>
+<label class="sw2"><span>Background music<small>Soft instrumental music after opening</small></span><input type="checkbox" id="music"></label>
+<h3 style="font-size:24px;margin:22px 0 4px">Photos</h3>
+<p class="hint" style="margin:0">Up to 6 photos in a "Moments" gallery. Premium plan.</p>
+<div class="ph" id="ph"></div>
+<label class="up" id="upL">+ Add photos<input type="file" id="upF" accept="image/*" multiple></label>
+</section>
+
+<style>
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.plan{border:2px solid var(--line);border-radius:16px;padding:16px;background:#fff;cursor:pointer;text-align:start}
+.plan[aria-pressed=true]{border-color:var(--plum);box-shadow:0 0 0 2px var(--gold)}
+.plan b{font:600 22px "Cormorant Garamond",serif;display:block}
+.plan .pr2{font:600 20px Jost;margin:4px 0}.plan .pr2 small{font-size:13px;opacity:.6;font-weight:400}
+.plan ul{margin:8px 0 0;padding-inline-start:18px;font-size:14px}
+.pay{display:flex;gap:6px;margin-bottom:12px}.pay button{flex:1;min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:#fff;cursor:pointer}
+.pay button[aria-pressed=true]{border-color:var(--plum);background:var(--plum);color:#fff}
+.box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+.bank{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:15px;margin:10px 0 14px}.bank dt{opacity:.6}.bank dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.st{display:flex;gap:10px;align-items:flex-start;padding:14px;border-radius:12px;margin-bottom:14px;font-size:15px}
+.st.p{background:#fff4dc}.st.ok{background:#e4f3ea}.st.e{background:#fde8e6;color:var(--err)}
+.share{display:grid;gap:10px}
+#qr{display:grid;place-items:center;padding:14px;background:#fff;border-radius:12px;margin:12px 0}
+#qr img,#qr canvas{width:200px!important;height:200px!important}
+.link{display:flex;gap:6px}.link input{flex:1;min-height:48px;border:1px solid var(--line);border-radius:12px;padding:0 12px;font-size:15px;background:#fff}
+.rl{list-style:none;padding:0;margin:10px 0 0}.rl li{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.rl small{display:block;opacity:.6}
+.tot{display:flex;gap:10px;margin:10px 0}.tot div{flex:1;background:var(--paper);border-radius:12px;padding:10px;text-align:center}.tot b{display:block;font-size:24px}
+</style>
+<section class="pane" id="p-publish">
+<h2>Publish & share</h2><p class="lead">Pay once to remove the preview mark, switch on replies, and get your link and QR code.</p>
+<div id="pubState"></div>
+<div id="payArea">
+<div class="plans" id="plans"></div>
+<div class="pay" id="payTabs"><button data-m="bank" aria-pressed="true">Bank transfer (LKR)</button><button data-m="paypal" aria-pressed="false">PayPal / Card</button></div>
+<div class="box" id="payBank">
+<p style="margin:0">Transfer <b id="amtL"></b> to this account, then upload the slip.</p>
+<dl class="bank" id="bankD"></dl>
+<label class="f">Your WhatsApp number<input id="contact" inputmode="tel" maxlength="20" placeholder="07X XXX XXXX"></label>
+<label class="up" id="slipL">Upload payment slip<input type="file" id="slipF" accept="image/*,application/pdf"></label>
+<p class="hint" id="slipN" style="margin:6px 0 0"></p>
+<button class="btn w" id="sendSlip" style="margin-top:12px" disabled>Send for approval</button>
+<p class="hint" style="margin:8px 0 0">We check slips and unlock your invite, usually within a few hours.</p>
+</div>
+<div class="box" id="payPal" hidden>
+<p style="margin:0 0 10px">Pay <b id="amtU"></b> with PayPal or a debit/credit card. Your invite unlocks straight away.</p>
+<div id="ppBtns"></div>
+<p class="hint" id="ppNote"></p>
+</div>
+</div>
+<div id="shareArea" hidden>
+<div class="box"><h3 style="font-size:24px">Your invitation link</h3>
+<div class="link"><input id="lnk" readonly><button class="btn" id="cpy">Copy</button></div>
+<div id="qr"></div>
+<div class="share"><a class="btn g w" id="wa" target="_blank" rel="noopener">Share on WhatsApp</a><a class="btn o w" id="open" target="_blank" rel="noopener">Open invitation</a></div></div>
+<div class="box"><h3 style="font-size:24px">Guest replies</h3><div class="tot" id="tot"></div><ul class="rl" id="rl"></ul></div>
+</div>
+</section>
+</main>
+
+<style>
+.pv{position:fixed;inset:0;z-index:40;background:#000;display:none}
+.pv.on{display:block}
+.pv iframe{width:100%;height:100%;border:0;background:#111}
+.pv .x{position:fixed;top:max(10px,env(safe-area-inset-top));inset-inline-start:10px;z-index:41;min-height:40px;padding:0 16px;border-radius:20px;border:0;background:rgba(255,255,255,.92);cursor:pointer;font-weight:500}
+.pv .rp{inset-inline-start:auto;inset-inline-end:10px;top:auto;bottom:max(16px,env(safe-area-inset-bottom))}
+.bot{position:fixed;bottom:0;left:0;right:0;z-index:15;background:#fff;border-top:1px solid var(--line);padding:10px 14px max(10px,env(safe-area-inset-bottom));display:flex;gap:10px}
+.bot .btn{flex:1}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:60;background:var(--ink);color:#fff;padding:10px 18px;border-radius:20px;font-size:15px;opacity:0;transition:opacity .3s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{opacity:1}
+</style>
+<div class="pv" id="pv"><button class="x" id="pvX">Close preview</button><button class="x rp" id="pvR">Replay opening</button><iframe id="pvF" title="Invitation preview"></iframe></div>
+<div class="bot" id="bot"><button class="btn o" id="back">Back</button><button class="btn" id="next">Next</button></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="config.js"></script>
+<script src="i18n.js"></script>
+<script src="templates.js"></script>
+<script src="engine.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id),C=ZH_CFG;
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),2600)};
+let sb=null,user=null,inv=null,data=null,plan="basic",method="bank",slip=null,occ="nikah";
+try{sb=supabase.createClient(C.supaUrl,C.supaKey,{auth:{persistSession:true}})}catch(e){}
+const LS="zhinv-draft";
+const local={get(){try{return JSON.parse(localStorage.getItem(LS)||"null")}catch(e){return null}},set(v){try{localStorage.setItem(LS,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- auth ---------- */
+async function ensureUser(){if(!sb)return null;if(user)return user;
+  const {data:s}=await sb.auth.getSession();if(s&&s.session){user=s.session.user;return user}
+  const {data:a,error}=await sb.auth.signInAnonymously();if(error){console.warn(error);return null}user=a.user;return user}
+
+/* ---------- tabs ---------- */
+const order=["design","details","more","publish"];let cur="design";
+function show(p){cur=p;document.querySelectorAll(".pane").forEach(x=>x.classList.toggle("on",x.id==="p-"+p));
+  document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.p===p));
+  const i=order.indexOf(p);$("bot").hidden=p==="mine";$("back").disabled=i<=0;$("next").textContent=p==="publish"?"Preview":"Next";
+  scrollTo(0,0);if(p==="publish")renderPublish();if(p==="mine")renderMine()}
+document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>show(b.dataset.p));
+$("back").onclick=()=>{const i=order.indexOf(cur);if(i>0)show(order[i-1])};
+$("next").onclick=()=>{const i=order.indexOf(cur);if(cur==="publish"){openPv();return}show(order[i+1])};
+
+/* ---------- design ---------- */
+function renderOcc(){$("occ").innerHTML=Object.entries(ZH_OCC).map(([k,o])=>`<button data-o="${k}" aria-pressed="${k===occ}">${o.icon} ${esc(o.label)}</button>`).join("");
+  $("occ").querySelectorAll("button").forEach(b=>b.onclick=()=>{occ=b.dataset.o;renderOcc();renderTg()})}
+const OPEN={seal:"Seal & light",doors:"Doors",curtain:"Curtain",letter:"Envelope"};
+function renderTg(){$("tg").innerHTML=ZH_TPL.filter(t=>t.occ===occ).map(t=>`<button class="tc" data-t="${t.id}" aria-pressed="${data&&data.tpl===t.id}"><div class="sw" style="background:linear-gradient(160deg,${t.c.env2},${t.c.env})"></div><img src="${t.art}" alt="" loading="lazy" onerror="this.remove()"><em>${OPEN[t.open]}</em><span>${esc(t.name)}<small>${esc(ZH_OCC[t.occ].label)}</small></span></button>`).join("");
+  $("tg").querySelectorAll(".tc").forEach(b=>b.onclick=()=>pickTpl(b.dataset.t))}
+function pickTpl(id){const t=ZH_TPL.find(x=>x.id===id);
+  if(!data||ZH_TPL.find(x=>x.id===data.tpl).occ!==t.occ&&data.sample!==false){data=ZHSample(id)}else{data.tpl=id}
+  renderTg();fillForm();save();toast(t.name+" selected");}
+
+/* ---------- details form ---------- */
+const df=$("df");
+function fillForm(){if(!data)return;["intro","a","b","request","date","time","venue","address","map","rsvpBy","quote","quoteTr","quoteRef","letter","dress"].forEach(k=>{if(df[k])df[k].value=data[k]||""});
+  const pair=ZH_OCC[ZH_TPL.find(t=>t.id===data.tpl).occ].pair;$("laB").hidden=!pair;$("laA").firstChild.textContent=pair?"Name":"Name or title";
+  renderProg();renderCols();renderShows();$("lang").value=data.lang||"en";$("music").checked=data.music!==false;renderPh()}
+df.addEventListener("input",e=>{const k=e.target.name;if(!k||!data)return;data[k]=e.target.value;data.sample=false;save()});
+function renderProg(){$("prog").innerHTML=(data.prog||[]).map((r,i)=>`<div class="pr" data-i="${i}"><input value="${esc(r[0])}" data-k="0" aria-label="Time" maxlength="20"><input value="${esc(r[1])}" data-k="1" aria-label="Title" maxlength="60"><button type="button" aria-label="Remove">×</button><input class="full" value="${esc(r[2]||"")}" data-k="2" aria-label="Details" placeholder="Details (optional)" maxlength="100"></div>`).join("");
+  $("prog").querySelectorAll(".pr").forEach(row=>{const i=+row.dataset.i;row.querySelectorAll("input").forEach(inp=>inp.oninput=()=>{data.prog[i][+inp.dataset.k]=inp.value;save()});row.querySelector("button").onclick=()=>{data.prog.splice(i,1);renderProg();save()}})}
+$("addProg").onclick=()=>{data.prog=data.prog||[];if(data.prog.length>=10)return toast("Up to 10 items");data.prog.push(["","",""]);renderProg();save()};
+function renderCols(){const c=data.colors||[];$("cols").innerHTML=[0,1,2,3,4].map(i=>`<input type="color" value="${c[i]||"#ffffff"}" data-i="${i}" aria-label="Dress colour ${i+1}">`).join("");
+  $("cols").querySelectorAll("input").forEach(x=>x.oninput=()=>{data.colors=data.colors||[];data.colors[+x.dataset.i]=x.value;save()})}
+
+/* ---------- sections ---------- */
+const SH=[["quote","Quote or verse"],["letter","Welcome letter"],["scratch","Scratch to reveal the date"],["save","Calendar & countdown"],["prog","Programme"],["venue","Venue & directions"],["gallery","Photo gallery (Premium)"],["dress","Dress code"],["rsvp","RSVP replies"]];
+function renderShows(){$("shows").innerHTML=SH.map(([k,l])=>`<label class="sw2"><span>${l}</span><input type="checkbox" data-k="${k}" ${data.show&&data.show[k]?"checked":""}></label>`).join("");
+  $("shows").querySelectorAll("input").forEach(x=>x.onchange=()=>{data.show[x.dataset.k]=x.checked;save()})}
+$("lang").innerHTML=Object.entries(ZH_LANGS).map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join("");
+$("lang").onchange=()=>{data.lang=$("lang").value;save()};$("music").onchange=()=>{data.music=$("music").checked;save()};
+function renderPh(){$("ph").innerHTML=(data.photos||[]).map((p,i)=>`<div><img src="${esc(p)}" alt=""><button data-i="${i}" aria-label="Remove photo">×</button></div>`).join("");
+  $("ph").querySelectorAll("button").forEach(b=>b.onclick=()=>{data.photos.splice(+b.dataset.i,1);renderPh();save()})}
+$("upF").onchange=async()=>{const files=[...$("upF").files];$("upF").value="";if(!files.length)return;
+  if(!(await ensureUser())||!inv)return toast("Connect to the internet to add photos");
+  data.photos=data.photos||[];
+  for(const f of files){if(data.photos.length>=6){toast("Up to 6 photos");break}
+    const blob=await shrink(f,1400);const path=user.id+"/"+inv.id+"/"+Date.now()+".jpg";
+    const {error}=await sb.storage.from("inv-media").upload(path,blob,{contentType:"image/jpeg"});
+    if(error){toast("Photo upload failed. Try again.");continue}
+    data.photos.push(sb.storage.from("inv-media").getPublicUrl(path).data.publicUrl);data.show.gallery=true;renderPh();renderShows();save()}};
+function shrink(file,max){return new Promise(res=>{const img=new Image();img.onload=()=>{const s=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=img.width*s;c.height=img.height*s;c.getContext("2d").drawImage(img,0,0,c.width,c.height);c.toBlob(b=>res(b),"image/jpeg",.84)};img.src=URL.createObjectURL(file)})}
+
+/* ---------- saving ---------- */
+let st=null;
+function save(){local.set({id:inv&&inv.id,data});$("saved").textContent="Saving…";clearTimeout(st);st=setTimeout(saveRemote,900)}
+async function saveRemote(){if(!(await ensureUser())){$("saved").textContent="Saved on this phone";return}
+  if(!inv){const {data:r,error}=await sb.from("inv_invites").insert({data}).select().single();if(error){$("saved").textContent="Saved on this phone";return}inv=r;local.set({id:inv.id,data})}
+  else{const {error}=await sb.from("inv_invites").update({data}).eq("id",inv.id);if(error){$("saved").textContent="Not saved. Check your connection.";return}}
+  $("saved").textContent="All changes saved"}
+
+/* ---------- preview ---------- */
+let pvReady=false,pvSkip=false;
+function sendPv(){$("pvF").contentWindow.postMessage({type:"zh-preview",data,paid:inv&&inv.status==="paid",skipOpen:pvSkip},location.origin)}
+addEventListener("message",e=>{if(e.origin===location.origin&&e.data&&e.data.type==="zh-ready"){pvReady=true;sendPv()}});
+function openPv(skip){pvSkip=!!skip;$("pv").classList.add("on");pvReady=false;$("pvF").src="i.html?preview=1&t="+Date.now()}
+$("pvBtn").onclick=()=>openPv();$("pvX").onclick=()=>{$("pv").classList.remove("on");$("pvF").src="about:blank"};$("pvR").onclick=()=>openPv();
+
+/* ---------- publish ---------- */
+const money=(v,c)=>c==="LKR"?"LKR "+v.toLocaleString("en"):"$"+v;
+function renderPublish(){
+  const paid=inv&&inv.status==="paid",pend=inv&&inv.status==="pending";
+  $("pubState").innerHTML=paid?`<div class="st ok">✓ Published. Your invitation is live with no preview mark.</div>`:pend?`<div class="st p">Payment slip received. We'll unlock your invite after checking it. You can keep editing meanwhile.</div>`:!inv?`<div class="st e">Connect to the internet so we can save your invite before publishing.</div>`:"";
+  $("payArea").hidden=paid||pend;$("shareArea").hidden=!paid;
+  $("plans").innerHTML=["basic","premium"].map(p=>`<button class="plan" data-p="${p}" aria-pressed="${plan===p}"><b>${p==="basic"?"Basic":"Premium"}</b><div class="pr2">${money(C.price[p].lkr,"LKR")} <small>or $${C.price[p].usd}</small></div><ul>${p==="basic"?"<li>All sections</li><li>RSVP replies</li><li>Link + QR code</li>":"<li>Everything in Basic</li><li>Photo gallery (6)</li><li>Priority support</li>"}</ul></button>`).join("");
+  $("plans").querySelectorAll(".plan").forEach(b=>b.onclick=()=>{plan=b.dataset.p;renderPublish()});
+  $("amtL").textContent=money(C.price[plan].lkr,"LKR");$("amtU").textContent="$"+C.price[plan].usd+" USD";
+  const B=C.bank;$("bankD").innerHTML=[["Bank",B.name],["Name",B.holder],["Account",B.account],["Branch",B.branch]].filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join("")||`<dt>Bank</dt><dd>Message us on WhatsApp +${C.whatsapp} for account details</dd>`;
+  if(!C.paypalClientId){$("ppBtns").innerHTML="";$("ppNote").textContent="PayPal and card payments are switching on soon. Until then, use bank transfer or message us on WhatsApp +"+C.whatsapp+"."}
+  else mountPayPal();
+  if(paid)renderShare()}
+$("payTabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{method=b.dataset.m;$("payTabs").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));$("payBank").hidden=method!=="bank";$("payPal").hidden=method!=="paypal"});
+$("slipF").onchange=()=>{slip=$("slipF").files[0]||null;$("slipN").textContent=slip?slip.name:"";$("sendSlip").disabled=!slip};
+$("sendSlip").onclick=async()=>{if(!inv||!slip)return;const b=$("sendSlip");b.disabled=true;b.textContent="Sending…";
+  try{const ext=(slip.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"");const path=user.id+"/"+inv.id+"-"+Date.now()+"."+ext;
+   const up=await sb.storage.from("inv-slips").upload(path,slip);if(up.error)throw up.error;
+   const o=await sb.from("inv_orders").insert({invite_id:inv.id,plan,method:"bank",amount:C.price[plan].lkr,currency:"LKR",slip_path:path,contact:$("contact").value.trim()});if(o.error)throw o.error;
+   const u=await sb.from("inv_invites").update({status:"pending"}).eq("id",inv.id).select().single();if(u.error)throw u.error;inv=u.data;
+   toast("Slip sent. We'll unlock your invite soon.");renderPublish();
+   window.open("https://wa.me/"+C.whatsapp+"?text="+encodeURIComponent("Hi ZH Invites, I sent a payment slip for invite "+inv.id+" ("+plan+")."),"_blank")
+  }catch(e){toast("Couldn't send the slip. Check your connection and try again.");b.disabled=false}b.textContent="Send for approval"};
+let ppLoaded=false;
+function mountPayPal(){$("ppNote").textContent="";if(ppLoaded){drawPP();return}const s=document.createElement("script");s.src="https://www.paypal.com/sdk/js?client-id="+encodeURIComponent(C.paypalClientId)+"&currency=USD&components=buttons&enable-funding=card";s.onload=()=>{ppLoaded=true;drawPP()};s.onerror=()=>$("ppNote").textContent="PayPal couldn't load. Check your connection.";document.head.appendChild(s)}
+function drawPP(){$("ppBtns").innerHTML="";paypal.Buttons({
+  createOrder:async()=>{const {data:r,error}=await sb.functions.invoke("inv-paypal",{body:{action:"create",invite:inv.id,plan}});if(error)throw error;return r.id},
+  onApprove:async d=>{const {data:r,error}=await sb.functions.invoke("inv-paypal",{body:{action:"capture",invite:inv.id,order:d.orderID}});if(error||!r.ok){toast("Payment not completed. You were not charged twice; contact us on WhatsApp.");return}
+    const u=await sb.from("inv_invites").select().eq("id",inv.id).single();inv=u.data;toast("Paid! Your invite is live.");renderPublish()},
+  onError:()=>toast("PayPal had a problem. Try again or use bank transfer.")}).render("#ppBtns")}
+async function renderShare(){const url=C.site+"/i.html?id="+inv.id;$("lnk").value=url;$("open").href=url;
+  const n=(data.a||"")+(data.b?" & "+data.b:"");$("wa").href="https://wa.me/?text="+encodeURIComponent("You're invited! "+n+"\n"+url);
+  $("qr").innerHTML="";try{new QRCode($("qr"),{text:url,width:400,height:400,colorDark:"#2a1630",colorLight:"#ffffff"})}catch(e){}
+  const {data:rs}=await sb.from("inv_rsvps").select("*").eq("invite_id",inv.id).order("created_at",{ascending:false});
+  const yes=(rs||[]).filter(r=>r.attending),g=yes.reduce((a,r)=>a+r.guests,0);
+  $("tot").innerHTML=`<div><b>${yes.length}</b>attending</div><div><b>${g}</b>guests</div><div><b>${(rs||[]).length-yes.length}</b>can't come</div>`;
+  $("rl").innerHTML=(rs||[]).map(r=>`<li><span>${esc(r.name)}${r.message?`<small>${esc(r.message)}</small>`:""}</span><span>${r.attending?"✓ "+r.guests:"✗"}</span></li>`).join("")||"<li>No replies yet. Share your link to start getting replies.</li>"}
+$("cpy").onclick=async()=>{try{await navigator.clipboard.writeText($("lnk").value);toast("Link copied")}catch(e){$("lnk").select();toast("Select and copy the link")}};
+
+/* ---------- my invites ---------- */
+async function renderMine(){$("mineList").innerHTML="<p>Loading…</p>";if(!(await ensureUser())){$("mineList").innerHTML="<p>Connect to the internet to see your invites.</p>";return}
+  const {data:l}=await sb.from("inv_invites").select("id,data,status,views,created_at").order("updated_at",{ascending:false});
+  $("mineList").innerHTML=(l||[]).map(r=>{const t=ZH_TPL.find(x=>x.id===r.data.tpl)||ZH_TPL[0];return `<div class="box" style="display:flex;gap:12px;align-items:center"><div style="width:56px;height:76px;border-radius:8px;flex:none;background:linear-gradient(160deg,${t.c.env2},${t.c.env})"></div><div style="flex:1"><b>${esc((r.data.a||"")+(r.data.b?" & "+r.data.b:""))}</b><br><small>${esc(t.name)} · ${r.status==="paid"?"Live":r.status==="pending"?"Checking payment":"Draft"} · ${r.views} views</small></div><button class="btn o" data-id="${r.id}" style="min-height:40px">Edit</button></div>`}).join("")||"<p>No invitations yet.</p>";
+  $("mineList").querySelectorAll("button").forEach(b=>b.onclick=()=>{const r=l.find(x=>x.id===b.dataset.id);inv=r;data=r.data;occ=ZH_TPL.find(t=>t.id===data.tpl).occ;local.set({id:inv.id,data});renderOcc();renderTg();fillForm();show("details")})}
+$("newBtn").onclick=()=>{inv=null;data=null;local.set(null);renderOcc();renderTg();show("design")};
+
+/* ---------- start ---------- */
+(async()=>{const q=new URLSearchParams(location.search);const d=local.get();
+  if(q.get("tpl")&&ZH_TPL.find(t=>t.id===q.get("tpl"))){data=ZHSample(q.get("tpl"));inv=null}
+  else if(d&&d.data){data=d.data;
+    if(d.id&&await ensureUser()){const r=await sb.from("inv_invites").select().eq("id",d.id).maybeSingle();if(r.data){inv=r.data;data=r.data.data}}}
+  if(!data)data=ZHSample("nikah-blush");
+  occ=ZH_TPL.find(t=>t.id===data.tpl).occ;renderOcc();renderTg();fillForm();show(q.get("tpl")?"details":"design");
+  if(q.get("tpl"))save();
+  ensureUser();})();
+}
+</script>
+</body>
+</html>

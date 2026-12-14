@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>You're invited · ZH Invites</title>
+<meta name="description" content="A digital invitation made with ZH Invites.">
+<meta property="og:title" content="You're invited">
+<meta property="og:description" content="Tap to open your invitation">
+<meta name="theme-color" content="#1a1410">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Great+Vibes&family=Parisienne&family=Cormorant+Garamond:wght@500;600&family=Fredoka:wght@500;600&family=Jost:wght@400;500&family=Amiri:wght@400;700&family=Noto+Sans+Tamil:wght@400;600&family=Noto+Sans+Sinhala:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Sans+Malayalam:wght@400;600&family=Noto+Sans+Bengali:wght@400;600&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#1a1410;color:#f3e7cf;font:16px system-ui,sans-serif}.ld{min-height:100svh;display:grid;place-content:center;text-align:center;gap:10px;padding:20px}.ld b{font:400 40px "Pinyon Script",cursive;color:#d8b25a}</style>
+</head>
+<body>
+<div id="app"><div class="ld"><b>ZH Invites</b><span id="msg">Opening your invitation…</span></div></div>
+<script src="config.js"></script>
+<script src="i18n.js"></script>
+<script src="templates.js"></script>
+<script src="engine.js"></script>
+<script>
+{
+const q=new URLSearchParams(location.search),app=document.getElementById("app"),msg=document.getElementById("msg");
+const id=q.get("id")||location.pathname.split("/i/")[1]||"";
+const H={apikey:ZH_CFG.supaKey,"Content-Type":"application/json"};
+const langs=Object.keys(ZH_LANGS);
+async function load(){
+  if(q.get("demo")){const d=ZHSample(q.get("demo"));if(q.get("lang"))d.lang=q.get("lang");ZHRender(app,d,{langs,watermark:false});return}
+  if(q.get("preview")==="1"){/* editor sends data via postMessage */
+    addEventListener("message",e=>{if(e.origin!==location.origin||!e.data||e.data.type!=="zh-preview")return;ZHRender(app,e.data.data,{watermark:!e.data.paid,skipOpen:e.data.skipOpen,mute:true,onRSVP:async()=>{}})});
+    parent.postMessage({type:"zh-ready"},location.origin);return}
+  if(!id){msg.textContent="This link is missing its invitation code. Ask the host to send the link again.";return}
+  try{
+    const r=await fetch(ZH_CFG.supaUrl+"/rest/v1/rpc/inv_get",{method:"POST",headers:H,body:JSON.stringify({p_id:id})});
+    const j=await r.json();
+    if(!r.ok||!j||!j.data){msg.textContent="We couldn't find this invitation. Check the link with the host.";return}
+    const d=j.data;document.title=(d.a||"")+(d.b?" & "+d.b:"")+" · You're invited";
+    ZHRender(app,d,{langs,watermark:!j.paid,onRSVP:async row=>{
+      if(!j.paid)return;
+      const x=await fetch(ZH_CFG.supaUrl+"/rest/v1/inv_rsvps",{method:"POST",headers:Object.assign({Prefer:"return=minimal"},H),body:JSON.stringify(Object.assign({invite_id:id},row))});
+      if(!x.ok)throw new Error("rsvp")}});
+  }catch(e){msg.textContent="No internet connection. Reconnect and reload this page."}
+}
+load();
+}
+</script>
+</body>
+</html>
