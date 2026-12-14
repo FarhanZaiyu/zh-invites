@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="zh_black">#2A1630</color>
+    <color name="zh_black_deep">#1C0E20</color>
+    <color name="zh_surface">#3D2245</color>
+    <color name="zh_gold">#D6B06A</color>
+    <color name="zh_gold_light">#F3DCA8</color>
+    <color name="zh_gold_dark">#A8823E</color>
+    <color name="zh_gold_muted">#B8975A</color>
+    <color name="zh_text_soft">#B3FFFFFF</color>
+    <color name="zh_white">#FFFFFF</color>
+</resources>

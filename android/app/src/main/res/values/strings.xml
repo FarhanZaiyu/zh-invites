@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ZH Invites</string>
+    <string name="splash_title">ZH Invites</string>
+    <string name="splash_tagline">INVITATIONS THAT OPEN LIKE A FILM</string>
+    <string name="offline_title">You\'re Offline</string>
+    <string name="offline_message">Please check your Wi-Fi or mobile data connection, then tap Retry.</string>
+    <string name="retry">RETRY</string>
+    <string name="still_offline">Still no internet connection</string>
+    <string name="press_back_again">Press back again to exit</string>
+    <string name="file_chooser_title">Choose a file</string>
+    <string name="no_app_found">No app found to open this</string>
+    <string name="mic_permission_title">Microphone access</string>
+    <string name="mic_permission_message">ZH Invites needs the microphone for voice notes.</string>
+    <string name="mic_permission_settings">Microphone access is turned off. To record voice messages, allow Microphone in Settings → Permissions.</string>
+    <string name="allow">Allow</string>
+    <string name="cancel">Cancel</string>
+    <string name="open_settings">Open Settings</string>
+    <string name="downloading">Downloading…</string>
+    <string name="saved_to_downloads">Saved to Downloads: %1$s</string>
+    <string name="download_failed">Download failed. Please try again.</string>
+    <string name="storage_permission_denied">Storage permission is needed to save downloads</string>
+</resources>
