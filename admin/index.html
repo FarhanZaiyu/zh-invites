@@ -50,7 +50,7 @@ small{opacity:.65}.msg{padding:12px;border-radius:12px;background:#fde8e6;color:
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const SITE="https://zh-invites.zhsurprise.workers.dev";
-const sb=supabase.createClient("https://lxedbtvvzoarbiqgpkvm.supabase.co","sb_publishable_Oz9AEjEvPgjVYWrJjqB-tw_-OyQDkgV");
+const sb=supabase.createClient("https://ntabqyjhrfhjybzuuzem.supabase.co","sb_publishable_w4ThDCkjCDMtYe5PVfDGvQ_gXJZxQ5j");
 let filter="pending";
 async function boot(){const {data:{session}}=await sb.auth.getSession();
   if(!session||session.user.is_anonymous){$("login").hidden=false;$("app").hidden=true;$("out").hidden=true;return}

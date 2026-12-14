@@ -1,4 +1,4 @@
--- ZH Invites tables (all prefixed inv_) in the ZH Luxury project
+-- ZH Invites tables (all prefixed inv_), kept apart from ZH SURPRISE tables
 create table if not exists public.inv_admins (user_id uuid primary key references auth.users on delete cascade, email text);
 create or replace function public.inv_is_admin() returns boolean language sql stable security definer set search_path=public as
 $$ select exists(select 1 from inv_admins where user_id = auth.uid()) $$;
@@ -51,8 +51,10 @@ create table if not exists public.inv_rsvps (
   created_at timestamptz not null default now()
 );
 alter table public.inv_rsvps enable row level security;
-create policy inv_rsvp_ins on public.inv_rsvps for insert to anon, authenticated
-  with check (exists(select 1 from inv_invites i where i.id = invite_id and i.status = 'paid'));
+create or replace function public.inv_is_paid(p_id text) returns boolean language sql stable security definer set search_path=public as
+$$ select exists(select 1 from inv_invites where id = p_id and status = 'paid') $$;
+grant execute on function public.inv_is_paid(text) to anon, authenticated;
+create policy inv_rsvp_ins on public.inv_rsvps for insert to anon, authenticated with check (inv_is_paid(invite_id));
 create policy inv_rsvp_sel on public.inv_rsvps for select using (
   exists(select 1 from inv_invites i where i.id = invite_id and i.owner = auth.uid()) or inv_is_admin());
 

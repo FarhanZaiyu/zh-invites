@@ -182,7 +182,7 @@ label.f textarea{min-height:110px;resize:vertical}
 <p class="hint" style="margin:8px 0 0">We check slips and unlock your invite, usually within a few hours.</p>
 </div>
 <div class="box" id="payPal" hidden>
-<p style="margin:0 0 10px">Pay <b id="amtU"></b> with PayPal or a debit/credit card. Your invite unlocks straight away.</p>
+<p style="margin:0 0 10px">Pay <b id="amtU"></b> by PayPal or Visa/Mastercard. Your invite unlocks straight away.</p>
 <div id="ppBtns"></div>
 <p class="hint" id="ppNote"></p>
 </div>
@@ -308,8 +308,8 @@ function renderPublish(){
   $("plans").querySelectorAll(".plan").forEach(b=>b.onclick=()=>{plan=b.dataset.p;renderPublish()});
   $("amtL").textContent=money(C.price[plan].lkr,"LKR");$("amtU").textContent="$"+C.price[plan].usd+" USD";
   const B=C.bank;$("bankD").innerHTML=[["Bank",B.name],["Name",B.holder],["Account",B.account],["Branch",B.branch]].filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join("")||`<dt>Bank</dt><dd>Message us on WhatsApp +${C.whatsapp} for account details</dd>`;
-  if(!C.paypalClientId){$("ppBtns").innerHTML="";$("ppNote").textContent="PayPal and card payments are switching on soon. Until then, use bank transfer or message us on WhatsApp +"+C.whatsapp+"."}
-  else mountPayPal();
+  $("ppBtns").innerHTML=`<button class="btn w" id="ppGo" style="background:#ffc439;color:#111">${ppLabel()}</button>`;$("ppGo").onclick=payPal;
+  $("ppNote").textContent="On the PayPal page, choose \"Pay with Debit or Credit Card\" if you don't have a PayPal account.";
   if(paid)renderShare()}
 $("payTabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{method=b.dataset.m;$("payTabs").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));$("payBank").hidden=method!=="bank";$("payPal").hidden=method!=="paypal"});
 $("slipF").onchange=()=>{slip=$("slipF").files[0]||null;$("slipN").textContent=slip?slip.name:"";$("sendSlip").disabled=!slip};
@@ -321,13 +321,20 @@ $("sendSlip").onclick=async()=>{if(!inv||!slip)return;const b=$("sendSlip");b.di
    toast("Slip sent. We'll unlock your invite soon.");renderPublish();
    window.open("https://wa.me/"+C.whatsapp+"?text="+encodeURIComponent("Hi ZH Invites, I sent a payment slip for invite "+inv.id+" ("+plan+")."),"_blank")
   }catch(e){toast("Couldn't send the slip. Check your connection and try again.");b.disabled=false}b.textContent="Send for approval"};
-let ppLoaded=false;
-function mountPayPal(){$("ppNote").textContent="";if(ppLoaded){drawPP();return}const s=document.createElement("script");s.src="https://www.paypal.com/sdk/js?client-id="+encodeURIComponent(C.paypalClientId)+"&currency=USD&components=buttons&enable-funding=card";s.onload=()=>{ppLoaded=true;drawPP()};s.onerror=()=>$("ppNote").textContent="PayPal couldn't load. Check your connection.";document.head.appendChild(s)}
-function drawPP(){$("ppBtns").innerHTML="";paypal.Buttons({
-  createOrder:async()=>{const {data:r,error}=await sb.functions.invoke("inv-paypal",{body:{action:"create",invite:inv.id,plan}});if(error)throw error;return r.id},
-  onApprove:async d=>{const {data:r,error}=await sb.functions.invoke("inv-paypal",{body:{action:"capture",invite:inv.id,order:d.orderID}});if(error||!r.ok){toast("Payment not completed. You were not charged twice; contact us on WhatsApp.");return}
-    const u=await sb.from("inv_invites").select().eq("id",inv.id).single();inv=u.data;toast("Paid! Your invite is live.");renderPublish()},
-  onError:()=>toast("PayPal had a problem. Try again or use bank transfer.")}).render("#ppBtns")}
+async function payPal(){const b=$("ppGo");b.disabled=true;b.textContent="Opening PayPal…";
+  try{const {data:r,error}=await sb.functions.invoke("inv-paypal",{body:{action:"create",invite:inv.id,plan,return_url:C.site+"/create.html"}});
+   if(error||!r||!r.approve_url)throw new Error((r&&r.error)||"PayPal");
+   try{localStorage.setItem("zhinv-pp",JSON.stringify({invite:inv.id,order:r.id}))}catch(e){}
+   location.href=r.approve_url}catch(e){toast("PayPal couldn't start. Try again, or use bank transfer.");b.disabled=false;b.textContent=ppLabel()}}
+const ppLabel=()=>"Pay $"+C.price[plan].usd+" with PayPal or Card";
+async function ppReturn(){const q=new URLSearchParams(location.search);if(!q.get("pp"))return;history.replaceState(null,"","create.html");
+  if(q.get("pp")==="cancel"){toast("Payment cancelled. You were not charged.");show("publish");return}
+  let s=null;try{s=JSON.parse(localStorage.getItem("zhinv-pp")||"null")}catch(e){}
+  const order=q.get("token")||(s&&s.order);if(!order||!inv){toast("Open My invites to check your payment.");return}
+  toast("Confirming your payment…");
+  const {data:r,error}=await sb.functions.invoke("inv-paypal",{body:{action:"capture",invite:inv.id,order}});
+  if(error||!r||!r.ok){toast("We couldn't confirm the payment. Message us on WhatsApp +"+C.whatsapp+" with your PayPal receipt.");show("publish");return}
+  const u=await sb.from("inv_invites").select().eq("id",inv.id).single();if(u.data)inv=u.data;toast("Paid! Your invitation is live.");show("publish")}
 async function renderShare(){const url=C.site+"/i.html?id="+inv.id;$("lnk").value=url;$("open").href=url;
   const n=(data.a||"")+(data.b?" & "+data.b:"");$("wa").href="https://wa.me/?text="+encodeURIComponent("You're invited! "+n+"\n"+url);
   $("qr").innerHTML="";try{new QRCode($("qr"),{text:url,width:400,height:400,colorDark:"#2a1630",colorLight:"#ffffff"})}catch(e){}
@@ -352,7 +359,7 @@ $("newBtn").onclick=()=>{inv=null;data=null;local.set(null);renderOcc();renderTg
   if(!data)data=ZHSample("nikah-blush");
   occ=ZH_TPL.find(t=>t.id===data.tpl).occ;renderOcc();renderTg();fillForm();show(q.get("tpl")?"details":"design");
   if(q.get("tpl"))save();
-  ensureUser();})();
+  await ensureUser();ppReturn();})();
 }
 </script>
 </body>
