@@ -7,171 +7,296 @@
 <meta name="description" content="Create a cinematic 3D digital invitation in minutes. Wax-seal, door and curtain openings, scratch-to-reveal date, countdown, map, RSVP and 11 languages. Share by WhatsApp link and QR code.">
 <meta property="og:title" content="ZH Invites · 3D digital invitations">
 <meta property="og:description" content="Wedding, Nikah, engagement, birthday, baby shower, Eid and house warming invitations that open like a film.">
-<meta name="theme-color" content="#2a1630">
+<meta name="theme-color" content="#120a1a">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Pinyon+Script&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--plum:#2a1630;--plum2:#3d2245;--blush:#f3d9d4;--gold:#d6b06a;--ink:#24151f;--paper:#fbf8f6;--line:#e8dcd8}
+:root{--night:#120a1a;--velvet:#1f1129;--plum:#2e1a3a;--rose:#e9b7b0;--ivory:#f6ede8;--mute:#bfaebf;--gold:#e2c07a;--goldG:linear-gradient(120deg,#f8e7b8 0%,#d4a85a 35%,#fbe9b5 55%,#a97c34 100%);--line:rgba(226,192,122,.22);--glass:rgba(255,255,255,.055)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:70px}
-body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Cormorant Garamond",serif;font-weight:600;line-height:1.08;margin:0}
+html{scroll-padding-top:70px;background:var(--night)}
+body{margin:0;background:radial-gradient(120% 60% at 50% 0%,#2a1636 0%,var(--night) 60%) fixed,var(--night);color:var(--ivory);font:17px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",serif;font-weight:600;line-height:1.06;margin:0}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:25px;background:var(--gold);color:var(--plum);font-weight:600;text-decoration:none;border:0;cursor:pointer}
-.btn.o{background:none;border:1.5px solid currentColor;color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:26px;background:var(--goldG);background-size:200% 100%;color:#2a1630;font-weight:600;text-decoration:none;border:0;cursor:pointer;box-shadow:0 10px 30px -10px rgba(226,192,122,.6),inset 0 1px 0 rgba(255,255,255,.6);transition:background-position .6s}
+.btn:hover{background-position:100% 0}
+.btn.o{background:none;color:var(--ivory);box-shadow:inset 0 0 0 1.5px var(--line)}
 .wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+.gt{background:var(--goldG);-webkit-background-clip:text;background-clip:text;color:transparent}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-nav.n{position:sticky;top:0;z-index:30;background:rgba(42,22,48,.92);backdrop-filter:blur(8px);color:#fff}
-nav.n .wrap{display:flex;align-items:center;gap:18px;min-height:62px}
-.logo{font:400 30px "Pinyon Script",cursive;color:var(--gold);text-decoration:none;margin-inline-end:auto}
-.nl{display:flex;gap:18px;font-size:15px}.nl a{text-decoration:none;opacity:.85}
-nav.n .btn{min-height:42px;padding:0 18px}
-@media(max-width:700px){.nl{display:none}}
+nav.n{position:fixed;top:0;left:0;right:0;z-index:30;padding-top:env(safe-area-inset-top);transition:background .4s,backdrop-filter .4s}
+nav.n.s{background:rgba(18,10,26,.78);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+nav.n .wrap{display:flex;align-items:center;gap:18px;min-height:64px}
+.logo{font:400 32px "Pinyon Script",cursive;text-decoration:none;margin-inline-end:auto}
+.nl{display:flex;gap:20px;font-size:15px}.nl a{text-decoration:none;color:var(--mute)}.nl a:hover{color:var(--ivory)}
+nav.n .btn{min-height:42px;padding:0 18px;font-size:15px}
+@media(max-width:760px){.nl{display:none}}
 </style>
-<nav class="n"><div class="wrap"><a class="logo" href="./">ZH Invites</a><div class="nl"><a href="#designs">Designs</a><a href="#how">How it works</a><a href="#price">Price</a><a href="#faq">Questions</a></div><a class="btn" href="create.html">Create invite</a></div></nav>
+<nav class="n" id="nav"><div class="wrap"><a class="logo gt" href="./">ZH Invites</a><div class="nl"><a href="#sample">Live sample</a><a href="#designs">Designs</a><a href="#how">How it works</a><a href="#price">Price</a></div><a class="btn" href="create.html">Create invite</a></div></nav>
 
 <style>
-.hero{background:radial-gradient(120% 90% at 80% 10%,#4a2a54 0%,var(--plum) 55%,#1c0e20 100%);color:#fff;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center;padding-block:56px 70px}
-.hero h1{font-size:clamp(40px,7vw,68px);color:#fff}
-.hero p{font-size:19px;opacity:.82;max-width:520px;margin:18px 0 28px}
-.cta{display:flex;gap:12px;flex-wrap:wrap}
-.trust{display:flex;gap:22px;flex-wrap:wrap;margin-top:34px;font-size:15px;opacity:.75}
-.trust b{display:block;font:600 28px "Cormorant Garamond",serif;color:var(--gold)}
-.phone{justify-self:center;width:min(320px,80vw);aspect-ratio:9/19;border-radius:44px;background:#0c060e;padding:12px;box-shadow:0 0 0 2px #5b3e63,0 40px 90px rgba(0,0,0,.6),0 0 120px rgba(214,176,106,.18);position:relative}
-.phone iframe{width:100%;height:100%;border:0;border-radius:34px;background:#111}
-.phone::before{content:"";position:absolute;top:22px;left:50%;width:90px;height:22px;margin-left:-45px;border-radius:12px;background:#0c060e;z-index:2}
-.tryit{text-align:center;font-size:14px;opacity:.7;margin-top:14px}
-@media(max-width:820px){.hero .wrap{grid-template-columns:1fr;text-align:center}.hero p{margin-inline:auto}.cta,.trust{justify-content:center}}
+.hero{position:relative;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;padding:calc(84px + env(safe-area-inset-top)) 0 34px;overflow:hidden}
+.hero h1{font-size:clamp(42px,8.4vw,84px);text-align:center;letter-spacing:-.01em;padding:0 16px}
+.hero h1 em{font-style:italic;display:block}
+.stage{position:relative;min-height:min(48svh,440px)}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:pointer;touch-action:pan-y}
+.tapcue{position:absolute;left:0;right:0;bottom:6%;text-align:center;font-size:14px;color:var(--mute);pointer-events:none;transition:opacity .5s}
+.tapcue::before{content:"";display:block;width:10px;height:10px;margin:0 auto 8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 0 rgba(226,192,122,.6);animation:ping 1.8s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 16px rgba(226,192,122,0)}100%{box-shadow:0 0 0 0 rgba(226,192,122,0)}}
+.hb{text-align:center;padding:0 18px}
+.hb p{font-size:18px;color:var(--mute);max-width:560px;margin:0 auto 22px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.stats{display:flex;justify-content:center;gap:34px;margin-top:26px;font-size:14px;color:var(--mute)}
+.stats b{display:block;font:600 34px/1 "Cormorant Garamond",serif}
+.nogl .stage{display:none}
 </style>
-<header class="hero"><div class="wrap">
-<div>
-<h1>Invitations that open like a film</h1>
-<p>Your guests tap a wax seal, doors swing open, and your names appear in gold. Make a 3D digital invitation in minutes and share it on WhatsApp.</p>
-<div class="cta"><a class="btn" href="create.html">Create your invitation</a><a class="btn o" href="#designs">See all designs</a></div>
-<div class="trust"><span><b>27</b>designs</span><span><b>9</b>occasions</span><span><b>11</b>languages</span></div>
+<header class="hero">
+<h1>Invitations that <em class="gt">open like a film</em></h1>
+<div class="stage"><canvas id="gl" aria-label="3D envelope. Tap to open it."></canvas><p class="tapcue" id="cue">Tap the envelope</p></div>
+<div class="hb">
+<p>A wax seal breaks, doors swing open, your names appear in gold. Make a 3D digital invitation from your phone and share it on WhatsApp.</p>
+<div class="cta"><a class="btn" href="create.html">Create your invitation</a><a class="btn o" href="#sample">Watch a live sample</a></div>
+<div class="stats"><span><b class="gt">27</b>designs</span><span><b class="gt">9</b>occasions</span><span><b class="gt">11</b>languages</span></div>
 </div>
-<div><div class="phone"><iframe src="i.html?demo=nikah-blush" title="Live sample invitation" loading="lazy"></iframe></div><p class="tryit">Live sample · tap the seal</p></div>
-</div></header>
+</header>
 
 <style>
-section.b{padding:76px 0}
-.hd{max-width:640px;margin-bottom:30px}.hd h2{font-size:clamp(34px,5vw,48px);color:var(--plum)}.hd p{margin:10px 0 0;opacity:.75}
-.occ{display:flex;gap:8px;overflow-x:auto;padding-bottom:12px;scrollbar-width:none}
-.occ button{flex:none;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:#fff;cursor:pointer;font:inherit;font-size:15px}
-.occ button[aria-pressed=true]{background:var(--plum);color:#fff;border-color:var(--plum)}
-.tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
-.tc{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:3/4.3;color:#fff;box-shadow:0 18px 40px -24px rgba(42,22,48,.6)}
-.tc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
-.tc:hover img{transform:scale(1.05)}
-.tc .in{position:absolute;inset:auto 0 0;padding:50px 16px 16px;background:linear-gradient(transparent,rgba(0,0,0,.82))}
-.tc h3{font-size:26px}.tc small{opacity:.8;font-size:14px}
-.tc .ac{display:flex;gap:8px;margin-top:12px}.tc .ac a{flex:1;min-height:42px;border-radius:21px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;text-decoration:none}
-.tc .ac a:first-child{border:1px solid rgba(255,255,255,.7)}.tc .ac a:last-child{background:var(--gold);color:var(--plum)}
-.tc em{position:absolute;top:12px;inset-inline-start:12px;background:rgba(255,255,255,.92);color:#333;border-radius:12px;padding:3px 10px;font:500 13px Jost;font-style:normal}
+section.b{padding:90px 0}
+.hd{max-width:660px;margin:0 auto 36px;text-align:center}
+.hd h2{font-size:clamp(36px,5.6vw,56px)}.hd p{margin:12px 0 0;color:var(--mute)}
+.sample .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:50px;align-items:center}
+.sample .hd{text-align:start;margin:0}
+.phone{justify-self:center;width:min(320px,82vw);aspect-ratio:9/19;border-radius:46px;padding:11px;background:linear-gradient(145deg,#3a2a40,#0d0710);box-shadow:0 0 0 1.5px #6b5470,0 50px 100px -20px rgba(0,0,0,.8),0 0 140px -20px rgba(226,192,122,.35);position:relative;transform:perspective(1400px) rotateY(-14deg) rotateX(4deg);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.phone:hover,.phone.flat{transform:perspective(1400px) rotateY(0) rotateX(0)}
+.phone iframe{width:100%;height:100%;border:0;border-radius:36px;background:#111}
+.phone::before{content:"";position:absolute;top:21px;left:50%;width:92px;height:24px;margin-left:-46px;border-radius:14px;background:#0a050c;z-index:2}
+.pts{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:14px}
+.pts li{display:flex;gap:14px;align-items:flex-start}
+.pts i{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--glass);box-shadow:inset 0 0 0 1px var(--line);font-style:normal;color:var(--gold);font-size:15px}
+.pts b{display:block;font-weight:500}.pts span{color:var(--mute);font-size:15px}
+@media(max-width:860px){.sample .wrap{grid-template-columns:1fr}.sample .hd{text-align:center}.phone{transform:none}}
 </style>
 <main>
-<section class="b" id="designs"><div class="wrap">
-<div class="hd"><h2>Pick a design for your day</h2><p>Three designs for every occasion, each with its own opening: wax seal and light, palace doors, velvet curtains or an envelope letter.</p></div>
-<div class="occ" id="occ"></div>
-<div class="tg" id="tg"></div>
+<section class="b sample" id="sample"><div class="wrap">
+<div class="hd"><h2>Tap the seal and see what your guests see</h2><p>This is a real invitation running live. Break the seal, scroll through, scratch the gold heart, try the RSVP.</p>
+<ul class="pts">
+<li><i>✦</i><div><b>Cinematic opening</b><span>Seal and light burst, palace doors, velvet curtains or an envelope letter.</span></div></li>
+<li><i>♡</i><div><b>Scratch to reveal the date</b><span>Guests rub a gold heart to discover your day.</span></div></li>
+<li><i>◷</i><div><b>Countdown, calendar and map</b><span>One tap to save the date and get directions.</span></div></li>
+<li><i>✓</i><div><b>RSVP replies</b><span>See who is coming and how many guests.</span></div></li>
+</ul></div>
+<div class="phone" id="phone"><iframe src="i.html?demo=nikah-blush" title="Live sample invitation" loading="lazy"></iframe></div>
 </div></section>
 
 <style>
-.how{background:var(--blush)}
-.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;counter-reset:s}
-.steps li{background:#fff;border-radius:18px;padding:24px 20px;counter-increment:s}
-.steps li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--plum);color:var(--gold);font:600 20px "Cormorant Garamond",serif;margin-bottom:14px}
-.steps h3{font-size:24px;color:var(--plum);margin-bottom:6px}.steps p{margin:0;font-size:15px;opacity:.8}
-@media(max-width:820px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:480px){.steps{grid-template-columns:1fr}}
-.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 30px;margin-top:44px}
-.feat div{border-top:1px solid rgba(42,22,48,.2);padding-top:14px}.feat b{display:block;font:600 21px "Cormorant Garamond",serif;color:var(--plum)}.feat span{font-size:15px;opacity:.8}
-@media(max-width:820px){.feat{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:480px){.feat{grid-template-columns:1fr}}
+.occ{display:flex;gap:8px;overflow-x:auto;padding:4px 18px 18px;scrollbar-width:none;justify-content:safe center}
+.occ button{flex:none;min-height:44px;padding:0 16px;border-radius:22px;border:0;background:var(--glass);box-shadow:inset 0 0 0 1px var(--line);color:var(--ivory);cursor:pointer;font:inherit;font-size:15px;white-space:nowrap}
+.occ button[aria-pressed=true]{background:var(--goldG);color:#2a1630;box-shadow:none;font-weight:600}
+.cfw{position:relative}
+.cf{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;perspective:1100px;padding:30px calc(50% - 130px) 50px;scrollbar-width:none}
+.cf::-webkit-scrollbar,.occ::-webkit-scrollbar{display:none}
+.cf article{flex:none;width:260px;aspect-ratio:3/4.5;scroll-snap-align:center;position:relative;border-radius:22px;overflow:hidden;transform-style:preserve-3d;will-change:transform;box-shadow:0 30px 60px -24px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.08)}
+.cf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cf .sh{position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.22) 0%,transparent 30%);pointer-events:none;mix-blend-mode:overlay}
+.cf .in{position:absolute;inset:auto 0 0;padding:60px 18px 18px;background:linear-gradient(transparent,rgba(10,5,14,.9))}
+.cf h3{font-size:28px}.cf small{color:var(--mute);font-size:14px}
+.cf .ac{display:flex;gap:8px;margin-top:14px}.cf .ac a{flex:1;min-height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;text-decoration:none}
+.cf .ac a:first-child{box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)}.cf .ac a:last-child{background:var(--goldG);color:#2a1630}
+.cf em{position:absolute;top:14px;inset-inline-start:14px;background:rgba(18,10,26,.7);backdrop-filter:blur(6px);color:var(--gold);border-radius:12px;padding:3px 10px;font:500 13px Jost;font-style:normal;box-shadow:inset 0 0 0 1px var(--line)}
+.cfn{display:flex;justify-content:center;gap:12px}
+.cfn button{width:48px;height:48px;border-radius:50%;border:0;background:var(--glass);box-shadow:inset 0 0 0 1px var(--line);color:var(--gold);font-size:20px;cursor:pointer}
+.cfc{text-align:center;color:var(--mute);font-size:14px;margin:12px 0 0}
 </style>
-<section class="b how" id="how"><div class="wrap">
-<div class="hd"><h2>Ready in four steps</h2><p>Everything works from your phone. No app or computer needed.</p></div>
+<section class="b" id="designs">
+<div class="hd wrap"><h2>Twenty-seven designs, each with its own entrance</h2><p>Swipe through. Preview any design with sample text, then make it yours.</p></div>
+<div class="occ" id="occ"></div>
+<div class="cfw"><div class="cf" id="cf" tabindex="0" aria-label="Designs"></div></div>
+<div class="cfn"><button id="prv" aria-label="Previous design">‹</button><button id="nxt" aria-label="Next design">›</button></div>
+<p class="cfc" id="cfc"></p>
+</section>
+
+<style>
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:s;perspective:1200px}
+.card3{background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border-radius:22px;padding:26px 22px;box-shadow:inset 0 0 0 1px var(--line),0 30px 60px -30px rgba(0,0,0,.8);backdrop-filter:blur(10px);transform-style:preserve-3d;transition:transform .25s ease-out}
+.steps li{counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--goldG);color:#2a1630;font:600 22px "Cormorant Garamond",serif;margin-bottom:16px;transform:translateZ(30px)}
+.steps h3{font-size:26px;margin-bottom:6px}.steps p{margin:0;font-size:15px;color:var(--mute)}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}}
+.langs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:40px}
+.langs span{padding:8px 14px;border-radius:18px;background:var(--glass);box-shadow:inset 0 0 0 1px var(--line);font-size:15px}
+</style>
+<section class="b" id="how"><div class="wrap">
+<div class="hd"><h2>Ready in four steps, all from your phone</h2><p>No computer, no app for guests, no design skills.</p></div>
 <ol class="steps">
-<li><h3>Choose a design</h3><p>Pick your occasion and one of three designs.</p></li>
-<li><h3>Add your details</h3><p>Names, date, venue, programme and your own words. Sample text is ready to edit.</p></li>
-<li><h3>Preview free</h3><p>See exactly what guests will see, opening animation and all.</p></li>
-<li><h3>Publish & share</h3><p>Pay once and get your link and QR code for WhatsApp, Instagram or print.</p></li>
+<li class="card3 tilt"><h3>Choose a design</h3><p>Pick your occasion and one of three designs.</p></li>
+<li class="card3 tilt"><h3>Add your details</h3><p>Names, date, venue, programme and your own words. Sample text is ready to edit.</p></li>
+<li class="card3 tilt"><h3>Preview free</h3><p>See exactly what guests will see, opening animation and all.</p></li>
+<li class="card3 tilt"><h3>Publish and share</h3><p>Pay once, get your link and QR code for WhatsApp, Instagram or print.</p></li>
 </ol>
-<div class="feat">
-<div><b>Cinematic opening</b><span>Seal, doors, curtain or envelope, with soft music.</span></div>
-<div><b>Scratch to reveal</b><span>Guests rub a gold heart to discover the date.</span></div>
-<div><b>Countdown & calendar</b><span>Live countdown and one-tap add to calendar.</span></div>
-<div><b>Map & directions</b><span>Your Google Maps location in one button.</span></div>
-<div><b>RSVP replies</b><span>See who is coming and how many guests.</span></div>
-<div><b>11 languages</b><span>English, தமிழ், සිංහල, العربية, हिन्दी, മലയാളം, اردو, বাংলা, Français, Español, Melayu.</span></div>
-</div>
+<div class="langs" aria-label="Languages"><span>English</span><span>தமிழ்</span><span>සිංහල</span><span>العربية</span><span>हिन्दी</span><span>മലയാളം</span><span>اردو</span><span>বাংলা</span><span>Français</span><span>Español</span><span>Melayu</span></div>
 </div></section>
 
 <style>
-.pg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:820px}
-.pc{border-radius:22px;padding:30px 26px;background:#fff;border:1px solid var(--line)}
-.pc.p{background:var(--plum);color:#fff;border-color:var(--plum)}
-.pc h3{font-size:30px}.pc.p h3{color:var(--gold)}
-.amt{font:600 40px/1.1 "Cormorant Garamond",serif;margin:12px 0 2px}.amt small{font:400 16px Jost;opacity:.7}
-.pc ul{padding-inline-start:20px;margin:16px 0 22px}.pc li{margin:4px 0}
-.pc .btn{width:100%}.pc:not(.p) .btn{background:var(--plum);color:#fff}
-.pay{margin-top:18px;font-size:15px;opacity:.75}
+.pg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:840px;margin:0 auto;perspective:1200px}
+.pc{padding:34px 28px}
+.pc.p{background:linear-gradient(160deg,rgba(226,192,122,.22),rgba(226,192,122,.04));box-shadow:inset 0 0 0 1.5px rgba(226,192,122,.55),0 40px 80px -30px rgba(226,192,122,.35)}
+.pc h3{font-size:32px}.pc .tag{display:inline-block;font-size:13px;padding:3px 10px;border-radius:10px;background:var(--goldG);color:#2a1630;font-weight:600;margin-inline-start:8px;vertical-align:middle}
+.amt{font:600 46px/1.1 "Cormorant Garamond",serif;margin:14px 0 2px}.amt small{font:400 16px Jost;color:var(--mute)}
+.pc ul{padding-inline-start:20px;margin:18px 0 26px;color:var(--mute)}.pc li{margin:5px 0}
+.pc .btn{width:100%}.pc:not(.p) .btn{background:none;color:var(--ivory);box-shadow:inset 0 0 0 1.5px var(--line)}
+.pay{text-align:center;margin-top:22px;font-size:15px;color:var(--mute)}
 @media(max-width:640px){.pg{grid-template-columns:1fr}}
 </style>
 <section class="b" id="price"><div class="wrap">
-<div class="hd"><h2>One price, no subscription</h2><p>Create and preview for free. Pay only when you're ready to share.</p></div>
+<div class="hd"><h2>One price, no subscription</h2><p>Create and preview free. Pay only when you're ready to share.</p></div>
 <div class="pg">
-<div class="pc"><h3>Basic</h3><p class="amt">LKR 990 <small>/ $7</small></p><ul><li>Any of the 27 designs</li><li>All sections and 11 languages</li><li>RSVP replies</li><li>Link and QR code</li></ul><a class="btn" href="create.html">Start with Basic</a></div>
-<div class="pc p"><h3>Premium</h3><p class="amt">LKR 1,990 <small>/ $13</small></p><ul><li>Everything in Basic</li><li>Photo gallery with 6 photos</li><li>Priority WhatsApp support</li></ul><a class="btn" href="create.html">Start with Premium</a></div>
+<div class="card3 pc tilt"><h3>Basic</h3><p class="amt gt">LKR 990 <small>/ $7</small></p><ul><li>Any of the 27 designs</li><li>All sections and 11 languages</li><li>RSVP replies</li><li>Link and QR code</li></ul><a class="btn" href="create.html">Start with Basic</a></div>
+<div class="card3 pc p tilt"><h3>Premium<span class="tag">Popular</span></h3><p class="amt gt">LKR 1,990 <small>/ $13</small></p><ul><li>Everything in Basic</li><li>Photo gallery with 6 photos</li><li>Priority WhatsApp support</li></ul><a class="btn" href="create.html">Start with Premium</a></div>
 </div>
-<p class="pay">Sri Lanka: bank transfer in LKR. Other countries: PayPal or debit/credit card in USD.</p>
+<p class="pay">Sri Lanka: bank transfer in LKR. Other countries: PayPal or Visa / Mastercard in USD.</p>
 </div></section>
 
 <style>
-.faq{max-width:760px}
-.faq details{border-bottom:1px solid var(--line);padding:16px 0}
-.faq summary{cursor:pointer;font:600 21px "Cormorant Garamond",serif;color:var(--plum);list-style:none;display:flex;justify-content:space-between;gap:12px}
-.faq summary::after{content:"+";font:400 24px Jost}.faq details[open] summary::after{content:"−"}
-.faq p{margin:10px 0 0;opacity:.85}
+.faq{max-width:760px;margin:0 auto}
+.faq details{border-bottom:1px solid var(--line);padding:18px 0}
+.faq summary{cursor:pointer;font:600 22px "Cormorant Garamond",serif;list-style:none;display:flex;justify-content:space-between;gap:12px;min-height:30px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:300 26px Jost;color:var(--gold);transition:transform .3s}.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{margin:10px 0 0;color:var(--mute)}
 </style>
-<section class="b" id="faq" style="background:#fff"><div class="wrap faq">
+<section class="b" id="faq"><div class="wrap faq">
 <div class="hd"><h2>Questions</h2></div>
 <details><summary>Do my guests need to install anything?</summary><p>No. The invitation is a web link. It opens in any phone browser from WhatsApp, Instagram, SMS or email.</p></details>
 <details><summary>Can I change details after publishing?</summary><p>Yes. Edit any time and the same link shows the update. Your QR code stays the same.</p></details>
-<details><summary>How do I pay from outside Sri Lanka?</summary><p>Use PayPal or any debit/credit card. The price is charged in US dollars.</p></details>
+<details><summary>How do I pay from outside Sri Lanka?</summary><p>Use PayPal or any Visa or Mastercard debit/credit card. On the PayPal page choose "Pay with Debit or Credit Card" if you don't have a PayPal account.</p></details>
 <details><summary>Can I write the invite in my own language?</summary><p>Yes. Type your text in any language. The buttons and labels guests see come in 11 languages, and guests can switch language on the invite.</p></details>
 <details><summary>I need a design that isn't here</summary><p>Message us on WhatsApp at +94 75 663 3688 and we'll help.</p></details>
 </div></section>
 </main>
 
 <style>
-footer.f{background:var(--plum);color:#fff;padding:44px 0 calc(44px + env(safe-area-inset-bottom))}
-footer.f .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
-footer.f p{margin:0;opacity:.7;font-size:15px}
-footer.f a.wa{color:var(--gold)}
+footer.f{padding:60px 0 calc(50px + env(safe-area-inset-bottom));border-top:1px solid var(--line);text-align:center}
+footer.f .big{font-size:clamp(34px,6vw,54px);margin-bottom:22px}
+footer.f p{margin:26px 0 0;color:var(--mute);font-size:15px}
 </style>
-<footer class="f"><div class="wrap"><div><a class="logo" href="./">ZH Invites</a><p>by The ZH Creative</p></div><p>WhatsApp <a class="wa" href="https://wa.me/94756633688">+94 75 663 3688</a></p></div></footer>
+<footer class="f"><div class="wrap"><h2 class="big">Your day deserves an entrance</h2><a class="btn" href="create.html">Create your invitation</a>
+<p><span class="gt" style="font:400 26px 'Pinyon Script',cursive">ZH Invites</span><br>by The ZH Creative · WhatsApp <a href="https://wa.me/94756633688">+94 75 663 3688</a></p></div></footer>
 
 <script src="templates.js"></script>
 <script>
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const OPEN={seal:"Seal & light",doors:"Doors",curtain:"Curtain",letter:"Envelope"};
-let occ="all";
-const occ$=document.getElementById("occ"),tg=document.getElementById("tg");
-function draw(){occ$.innerHTML=[["all",{label:"All",icon:"✦"}],...Object.entries(ZH_OCC)].map(([k,o])=>`<button data-o="${k}" aria-pressed="${k===occ}">${o.icon} ${esc(o.label)}</button>`).join("");
- occ$.querySelectorAll("button").forEach(b=>b.onclick=()=>{occ=b.dataset.o;draw()});
- tg.innerHTML=ZH_TPL.filter(t=>occ==="all"||t.occ===occ).map(t=>`<article class="tc" style="background:linear-gradient(160deg,${t.c.env2},${t.c.env})"><img src="${t.art}" alt="" loading="lazy" onerror="this.remove()"><em>${OPEN[t.open]}</em><div class="in"><h3>${esc(t.name)}</h3><small>${esc(ZH_OCC[t.occ].label)}</small><div class="ac"><a href="i.html?demo=${t.id}" target="_blank" rel="noopener">Preview</a><a href="create.html?tpl=${t.id}">Use this</a></div></div></article>`).join("")}
-draw();
+const rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const nav=document.getElementById("nav");addEventListener("scroll",()=>nav.classList.toggle("s",scrollY>30),{passive:true});
+
+/* coverflow gallery */
+const OPEN={seal:"Seal & light",doors:"Palace doors",curtain:"Curtain",letter:"Envelope"};
+let occ="all";const occ$=document.getElementById("occ"),cf=document.getElementById("cf"),cfc=document.getElementById("cfc");
+function drawOcc(){occ$.innerHTML=[["all",{label:"All",icon:"✦"}],...Object.entries(ZH_OCC)].map(([k,o])=>`<button data-o="${k}" aria-pressed="${k===occ}">${o.icon} ${esc(o.label)}</button>`).join("");
+ occ$.querySelectorAll("button").forEach(b=>b.onclick=()=>{occ=b.dataset.o;drawOcc();drawCf()})}
+function drawCf(){const list=ZH_TPL.filter(t=>occ==="all"||t.occ===occ);
+ cf.innerHTML=list.map(t=>`<article style="background:linear-gradient(160deg,${t.c.env2},${t.c.env})"><img src="${t.art}" alt="" loading="lazy" onerror="this.remove()"><div class="sh"></div><em>${OPEN[t.open]}</em><div class="in"><h3>${esc(t.name)}</h3><small>${esc(ZH_OCC[t.occ].label)}</small><div class="ac"><a href="i.html?demo=${t.id}" target="_blank" rel="noopener">Preview</a><a href="create.html?tpl=${t.id}">Use this</a></div></div></article>`).join("");
+ cf.scrollLeft=0;requestAnimationFrame(flow)}
+function flow(){const r=cf.getBoundingClientRect(),cx=r.left+r.width/2;let best=0,bd=1e9;
+ [...cf.children].forEach((a,i)=>{const b=a.getBoundingClientRect(),d=(b.left+b.width/2-cx)/b.width,ad=Math.abs(d);if(ad<bd){bd=ad;best=i}
+  if(rm){a.style.transform="";return}const c=Math.max(-1.6,Math.min(1.6,d));
+  a.style.transform=`translateZ(${-ad*140}px) rotateY(${-c*38}deg) scale(${1-Math.min(ad,2)*.06})`;a.style.zIndex=100-Math.round(ad*10);a.style.opacity=Math.max(.35,1-ad*.28)});
+ cfc.textContent=cf.children.length?(best+1)+" of "+cf.children.length:""}
+let fr=0;cf.addEventListener("scroll",()=>{cancelAnimationFrame(fr);fr=requestAnimationFrame(flow)},{passive:true});addEventListener("resize",flow);
+const step=n=>{const w=cf.children[0]?cf.children[0].offsetWidth:260;cf.scrollBy({left:n*w,behavior:rm?"auto":"smooth"})};
+document.getElementById("prv").onclick=()=>step(-1);document.getElementById("nxt").onclick=()=>step(1);
+cf.addEventListener("keydown",e=>{if(e.key==="ArrowRight")step(1);if(e.key==="ArrowLeft")step(-1)});
+drawOcc();drawCf();
+
+/* tilt cards */
+if(!rm)document.querySelectorAll(".tilt").forEach(c=>{c.addEventListener("pointermove",e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`rotateY(${x*12}deg) rotateX(${-y*10}deg)`});c.addEventListener("pointerleave",()=>c.style.transform="")});
+const ph=document.getElementById("phone");new IntersectionObserver(es=>es.forEach(e=>ph.classList.toggle("flat",e.intersectionRatio>.6)),{threshold:[0,.6,1]}).observe(ph);
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+/* 3D envelope hero */
+const cv=document.getElementById("gl"),cue=document.getElementById("cue");
+const rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+let R;try{if(!window.THREE)throw 0;R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){document.body.classList.add("nogl")}
+if(R){
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=THREE.sRGBEncoding;
+const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(36,1,.1,100);C.position.set(0,.2,8.6);
+S.add(new THREE.AmbientLight(0xffe2d6,.38));
+const key=new THREE.DirectionalLight(0xfff1dd,.85);key.position.set(3,4,6);S.add(key);
+const rim=new THREE.PointLight(0xe2c07a,1.4,20);rim.position.set(-3,-1,3);S.add(rim);
+const glow=new THREE.PointLight(0xffd98a,0,8);glow.position.set(0,.6,1.4);S.add(glow);
+
+const W=3.4,H=2.2,env=new THREE.Group();S.add(env);
+const paper=new THREE.MeshStandardMaterial({color:0xe2b6a8,roughness:.75,metalness:.05});
+const paper2=new THREE.MeshStandardMaterial({color:0xd9a898,roughness:.8,metalness:.04,side:THREE.DoubleSide});
+const inner=new THREE.MeshStandardMaterial({color:0xcfa39a,roughness:.9,side:THREE.DoubleSide});
+const back=new THREE.Mesh(new THREE.BoxGeometry(W,H,.04),paper);back.position.z=-.06;env.add(back);
+/* card with names */
+const tc=document.createElement("canvas");tc.width=1024;tc.height=640;const tx=tc.getContext("2d");
+function drawCard(){tx.fillStyle="#fffaf5";tx.fillRect(0,0,1024,640);tx.strokeStyle="#c9a058";tx.lineWidth=4;tx.strokeRect(28,28,968,584);tx.lineWidth=1.5;tx.strokeRect(44,44,936,552);
+ tx.fillStyle="#8a6a52";tx.textAlign="center";tx.font="600 40px 'Cormorant Garamond',serif";tx.fillText("Together with their families",512,150);
+ tx.fillStyle="#7a4a2a";tx.font="150px 'Pinyon Script',cursive";tx.fillText("Aysha & Imran",512,345);
+ tx.fillStyle="#8a6a52";tx.font="600 40px 'Cormorant Garamond',serif";tx.fillText("request the honour of your presence",512,450);
+ tx.fillStyle="#b8893f";tx.font="600 34px 'Cormorant Garamond',serif";tx.fillText("✦  14 · 02 · 2027  ✦",512,530);cardTex.needsUpdate=true}
+const cardTex=new THREE.CanvasTexture(tc);cardTex.encoding=THREE.sRGBEncoding;
+const card=new THREE.Mesh(new THREE.PlaneGeometry(W*.9,H*.88),new THREE.MeshStandardMaterial({map:cardTex,roughness:.6}));card.position.z=-.02;env.add(card);
+drawCard();document.fonts&&document.fonts.load("150px 'Pinyon Script'").then(drawCard).catch(()=>{});
+/* front pocket (two side flaps + bottom) */
+const pocket=new THREE.Shape();pocket.moveTo(-W/2,-H/2);pocket.lineTo(W/2,-H/2);pocket.lineTo(W/2,H/2);pocket.lineTo(0,-.05);pocket.lineTo(-W/2,H/2);pocket.lineTo(-W/2,-H/2);
+const front=new THREE.Mesh(new THREE.ShapeGeometry(pocket),paper);front.position.z=.02;env.add(front);
+const edge=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.ShapeGeometry(pocket)),new THREE.LineBasicMaterial({color:0xc69a8c}));edge.position.z=.025;env.add(edge);
+/* top flap hinged at top edge */
+const hinge=new THREE.Group();hinge.position.set(0,H/2,.04);env.add(hinge);
+const fs=new THREE.Shape();fs.moveTo(-W/2,0);fs.lineTo(W/2,0);fs.lineTo(0,-H*.62);fs.lineTo(-W/2,0);
+const flap=new THREE.Mesh(new THREE.ShapeGeometry(fs),paper2);hinge.add(flap);
+const flapIn=new THREE.Mesh(new THREE.ShapeGeometry(fs),inner);flapIn.position.z=-.004;flapIn.rotation.y=Math.PI;flapIn.scale.x=-1;hinge.add(flapIn);
+/* wax seal */
+const sealG=new THREE.Group();sealG.position.set(0,-H*.62+.02,.05);hinge.add(sealG);
+const sealM=new THREE.MeshStandardMaterial({color:0x5e1a26,roughness:.3,metalness:.5,emissive:0x000000});
+const shape=new THREE.Shape();for(let i=0;i<=120;i++){const a=i/120*Math.PI*2,r=.42+.03*Math.sin(a*11);const x=Math.cos(a)*r,y=Math.sin(a)*r;i?shape.lineTo(x,y):shape.moveTo(x,y)}
+const seal=new THREE.Mesh(new THREE.ExtrudeGeometry(shape,{depth:.08,bevelEnabled:true,bevelThickness:.03,bevelSize:.03,bevelSegments:3}),sealM);sealG.add(seal);
+const st=document.createElement("canvas");st.width=st.height=256;const sx=st.getContext("2d");
+function drawSeal(){sx.clearRect(0,0,256,256);sx.strokeStyle="rgba(255,226,170,.75)";sx.lineWidth=5;sx.beginPath();sx.arc(128,128,96,0,7);sx.stroke();sx.fillStyle="rgba(255,226,170,.92)";sx.textAlign="center";sx.textBaseline="middle";sx.font="120px 'Pinyon Script',cursive";sx.fillText("A&I",128,138);sTex.needsUpdate=true}
+const sTex=new THREE.CanvasTexture(st);const sFace=new THREE.Mesh(new THREE.CircleGeometry(.4,48),new THREE.MeshStandardMaterial({map:sTex,transparent:true,roughness:.3,metalness:.6}));sFace.position.z=.115;sealG.add(sFace);
+drawSeal();document.fonts&&document.fonts.load("120px 'Pinyon Script'").then(drawSeal).catch(()=>{});
+/* gold dust */
+const N=window.innerWidth<600?260:520,pos=new Float32Array(N*3),spd=new Float32Array(N);
+for(let i=0;i<N;i++){pos[i*3]=(Math.random()-.5)*14;pos[i*3+1]=(Math.random()-.5)*9;pos[i*3+2]=(Math.random()-.5)*6-1;spd[i]=.002+Math.random()*.006}
+const pg=new THREE.BufferGeometry();pg.setAttribute("position",new THREE.BufferAttribute(pos,3));
+const dot=document.createElement("canvas");dot.width=dot.height=64;const dx=dot.getContext("2d"),gr=dx.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,"rgba(255,236,180,1)");gr.addColorStop(.4,"rgba(226,192,122,.6)");gr.addColorStop(1,"rgba(226,192,122,0)");dx.fillStyle=gr;dx.fillRect(0,0,64,64);
+const dust=new THREE.Points(pg,new THREE.PointsMaterial({size:.09,map:new THREE.CanvasTexture(dot),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));S.add(dust);
+
+let open=0,target=0,tx0=0,ty0=0,mx=0,my=0;
+function size(){const r=cv.getBoundingClientRect();if(!r.width)return;R.setSize(r.width,r.height,false);C.aspect=r.width/r.height;
+ const s=Math.min(1,r.width/(r.height*1.05));env.scale.setScalar(s<.75?.92:Math.min(1.1,s*1.15));C.updateProjectionMatrix()}
+new ResizeObserver(size).observe(cv);size();
+cv.addEventListener("pointermove",e=>{const r=cv.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5;my=(e.clientY-r.top)/r.height-.5});
+cv.addEventListener("pointerleave",()=>{mx=my=0});
+cv.addEventListener("click",()=>{target=target?0:1;cue.style.opacity=0;sfx(target)});
+function sfx(o){try{const ac=sfx.ac||(sfx.ac=new (window.AudioContext||window.webkitAudioContext)());(o?[880,1175,1568,2093]:[1046,784]).forEach((f,k)=>{const os=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+k*.11;os.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.04,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+1.4);os.connect(g).connect(ac.destination);os.start(t);os.stop(t+1.5)})}catch(e){}}
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+let visible=true;new IntersectionObserver(e=>visible=e[0].isIntersecting).observe(cv);
+const clock=new THREE.Clock();
+(function loop(){requestAnimationFrame(loop);if(!visible)return;const t=clock.getElapsedTime();
+ open+=(target-open)*(rm?1:.045);const o=ease(Math.min(1,open*1.6)),c=ease(Math.max(0,open*1.6-.6)/1);
+ hinge.rotation.x=-o*Math.PI*.96;sealG.visible=o<.55;
+ card.position.y=Math.min(1,c)*H*.78;card.position.z=-.02+Math.min(1,c)*.5;card.rotation.x=-Math.min(1,c)*.05;
+ sealM.emissive.setRGB(open*.6,open*.42,open*.12);glow.intensity=Math.sin(Math.min(1,open)*Math.PI)*2.4;
+ tx0+=(mx*.5-tx0)*.06;ty0+=(my*.35-ty0)*.06;
+ env.rotation.y=(rm?0:Math.sin(t*.5)*.18)+tx0+open*.0;env.rotation.x=(rm?0:Math.sin(t*.7)*.05)+ty0-.06;env.position.y=(rm?0:Math.sin(t*.9)*.08)-open*.45;
+ if(!rm){const p=pg.attributes.position.array;for(let i=0;i<N;i++){p[i*3+1]+=spd[i];if(p[i*3+1]>4.5)p[i*3+1]=-4.5}pg.attributes.position.needsUpdate=true;dust.rotation.y=t*.02}
+ R.render(S,C)})();
+}
 }
 </script>
 </body>
