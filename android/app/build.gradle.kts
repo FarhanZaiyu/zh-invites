@@ -24,8 +24,8 @@ android {
         applicationId = "com.zhinvites.app"
         minSdk = 26          // Android 8.0
         targetSdk = 36       // Latest Google Play target level
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.0.1"
     }
 
     // Two apps from one project: the customer app and the private admin app.
