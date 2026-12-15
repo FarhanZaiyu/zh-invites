@@ -6,6 +6,7 @@
 <title>Create your invitation · ZH Invites</title>
 <meta name="theme-color" content="#120a1a">
 <link rel="manifest" href="manifest.json">
+<link rel="icon" href="logo-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Pinyon+Script&family=Jost:wght@400;500;600&family=Noto+Sans+Tamil:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -34,7 +35,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .tabs button:disabled{opacity:.35}
 </style>
 <header class="top">
-<div class="tb"><a href="./" class="lg">ZH Invites</a><span class="sv" id="saved"></span><button class="btn g" id="pvBtn" style="min-height:40px;padding:0 16px">Preview</button></div>
+<div class="tb"><a href="./" class="lg"><img src="logo-180.png" alt="" width="34" height="34">ZH Invites</a><span class="sv" id="saved"></span><button class="btn g" id="pvBtn" style="min-height:40px;padding:0 16px">Preview</button></div>
 <nav class="tabs" role="tablist" id="tabs">
 <button role="tab" data-p="mine" aria-selected="false">My invites</button>
 <button role="tab" data-p="design" aria-selected="true">1 Design</button>
@@ -71,7 +72,8 @@ main{max-width:720px;margin:0 auto;padding:18px 14px 120px}
 <section class="pane on" id="p-design">
 <h2>Choose a design</h2><p class="lead">Pick the occasion, then a design. You can switch later without losing your text.</p>
 <div class="occ" id="occ"></div>
-<div class="tg" id="tg"></div>
+<div class="tg" id="tg"><div class="ring" id="tring"></div></div>
+<div class="tgn"><button class="rb" id="tprv" aria-label="Previous design">‹</button><span id="tcap"></span><button class="rb" id="tnxt" aria-label="Next design">›</button></div>
 </section>
 
 <style>
@@ -259,6 +261,37 @@ input[type=date],input[type=time]{color-scheme:dark}
 .mini iframe{width:100%;height:100%;border:0;border-radius:31px;background:#111}
 .side p{text-align:center;color:var(--mute);font-size:14px}
 </style>
+<style id="lux3d">
+.tb a.lg{display:flex;align-items:center;gap:8px}
+.tb a.lg img{width:34px;height:34px;border-radius:9px}
+main{perspective:1400px}
+.pane.on{animation:flip .55s cubic-bezier(.2,.75,.25,1) both;transform-origin:left center;backface-visibility:hidden}
+.pane.on.back{animation-name:flipb;transform-origin:right center}
+@keyframes flip{from{opacity:0;transform:rotateY(-70deg) translateZ(40px)}to{opacity:1;transform:none}}
+@keyframes flipb{from{opacity:0;transform:rotateY(70deg) translateZ(40px)}to{opacity:1;transform:none}}
+.tg{display:block;position:relative;height:min(440px,112vw);perspective:900px;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.tg .ring{position:absolute;left:50%;top:48%;transform-style:preserve-3d}
+.tg .tc{position:absolute;width:var(--cw);aspect-ratio:3/4.4;left:calc(var(--cw)/-2);top:calc(var(--cw)*-.73);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.tgn{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:6px}
+.tgn button.rb{width:48px;height:48px;border-radius:50%;border:0;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);color:var(--gold);font-size:22px;cursor:pointer}
+.tgn span{min-width:150px;text-align:center;color:var(--mute);font-size:14px}
+.cele{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:rgba(10,5,14,.78);backdrop-filter:blur(6px);perspective:1000px}
+.cele canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.cele .ev{position:relative;width:min(300px,78vw);aspect-ratio:1.45;transform-style:preserve-3d;animation:evIn .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes evIn{from{transform:rotateX(50deg) translateY(80px) scale(.6);opacity:0}}
+.cele .bk{position:absolute;inset:0;background:#e2b6a8;border-radius:6px;box-shadow:0 30px 60px -20px rgba(0,0,0,.8)}
+.cele .cd2{position:absolute;left:7%;right:7%;top:8%;height:84%;background:#fffaf5;border-radius:4px;display:grid;place-content:center;text-align:center;color:#7a4a2a;font:400 30px "Pinyon Script",cursive;padding:8px;animation:cdIn 1s .3s both;transform:translateY(-70%)}
+@keyframes cdIn{from{transform:translateY(-70%)}to{transform:translateY(0)}}
+.cele .fr{position:absolute;inset:0;background:linear-gradient(160deg,#ecc4b7,#d9a898);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);border-radius:6px}
+.cele .lid{position:absolute;left:0;right:0;top:0;height:62%;background:linear-gradient(180deg,#d9a898,#ecc4b7);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transform:rotateX(180deg);animation:lid .8s 1.2s cubic-bezier(.5,0,.2,1) forwards}
+@keyframes lid{to{transform:rotateX(0)}}
+.cele .wax{position:absolute;left:50%;top:50%;width:74px;height:74px;margin:-37px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#a8704a,#5e1a26 60%,#3a0f18);box-shadow:0 6px 14px rgba(0,0,0,.5),0 0 0 4px rgba(94,26,38,.6);display:grid;place-items:center;color:#f3dca8;font:700 26px "Cormorant Garamond",serif;transform:scale(3);opacity:0;animation:stamp .45s 2s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes stamp{to{transform:scale(1);opacity:1}}
+.cele .msg{position:absolute;bottom:calc(60px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;padding:0 20px;opacity:0;animation:fadeup .6s 2.5s forwards}
+.cele .msg h2{font-size:34px;background:var(--goldG);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cele .msg p{color:var(--mute);margin:6px 0 16px}
+@keyframes fadeup{from{opacity:0;transform:translateY(16px)}to{opacity:1}}
+</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="config.js"></script>
@@ -282,7 +315,7 @@ async function ensureUser(){if(!sb)return null;if(user)return user;
 
 /* ---------- tabs ---------- */
 const order=["design","details","more","publish"];let cur="design";
-function show(p){cur=p;document.querySelectorAll(".pane").forEach(x=>x.classList.toggle("on",x.id==="p-"+p));
+function show(p){const dir=order.indexOf(p)<order.indexOf(cur);cur=p;document.querySelectorAll(".pane").forEach(x=>{x.classList.remove("on","back");if(x.id==="p-"+p){void x.offsetWidth;x.classList.add("on");x.classList.toggle("back",dir)}});
   document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.p===p));
   const i=order.indexOf(p);$("bot").hidden=p==="mine";$("back").disabled=i<=0;$("next").textContent=p==="publish"?"Preview":"Next";
   scrollTo(0,0);$("pbar").style.width=(p==="mine"?0:(order.indexOf(p)+1)*25)+"%";if(p==="publish")renderPublish();if(p==="mine")renderMine()}
@@ -294,12 +327,22 @@ $("next").onclick=()=>{const i=order.indexOf(cur);if(cur==="publish"){openPv();r
 function renderOcc(){$("occ").innerHTML=Object.entries(ZH_OCC).map(([k,o])=>`<button data-o="${k}" aria-pressed="${k===occ}">${o.icon} ${esc(o.label)}</button>`).join("");
   $("occ").querySelectorAll("button").forEach(b=>b.onclick=()=>{occ=b.dataset.o;renderOcc();renderTg()})}
 const OPEN={seal:"Seal & light",doors:"Doors",curtain:"Curtain",letter:"Envelope"};
-function renderTg(){$("tg").innerHTML=ZH_TPL.filter(t=>t.occ===occ).map(t=>`<button class="tc" data-t="${t.id}" aria-pressed="${data&&data.tpl===t.id}"><div class="sw" style="background:linear-gradient(160deg,${t.c.env2},${t.c.env})"></div><img src="${t.art}" alt="" loading="lazy" onerror="this.remove()"><em>${OPEN[t.open]}</em><span>${esc(t.name)}<small>${esc(ZH_OCC[t.occ].label)}</small></span></button>`).join("");
-  $("tg").querySelectorAll(".tc").forEach(b=>{b.onclick=()=>pickTpl(b.dataset.t);
-   if(!matchMedia("(prefers-reduced-motion:reduce)").matches){b.onpointermove=e=>{const r=b.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;b.style.transform=`rotateY(${x*14}deg) rotateX(${-y*12}deg) translateZ(10px)`};b.onpointerleave=()=>b.style.transform=""}})}
+let tAng=0,tStep=120,tR=200,tList=[],tCur=0,tDrag=null;
+function renderTg(){tList=ZH_TPL.filter(t=>t.occ===occ);const n=tList.length,tg=$("tg"),cw=Math.min(220,Math.max(150,tg.clientWidth*.42));tg.style.setProperty("--cw",cw+"px");
+  const slots=Math.max(n,8);tStep=360/slots;tR=(cw/2+12)/Math.tan(Math.PI/slots);
+  $("tring").innerHTML=tList.map((t,i)=>`<button class="tc" data-t="${t.id}" data-i="${i}" aria-pressed="${data&&data.tpl===t.id}" style="transform:rotateY(${i*tStep}deg) translateZ(${tR}px)"><div class="sw" style="background:linear-gradient(160deg,${t.c.env2},${t.c.env})"></div><img src="${t.art}" alt="" loading="lazy" onerror="this.remove()"><em>${OPEN[t.open]}</em><span>${esc(t.name)}<small>${esc(ZH_OCC[t.occ].label)}</small></span></button>`).join("");
+  const sel=Math.max(0,tList.findIndex(t=>data&&t.id===data.tpl));tGo(sel,true)}
+function tPaint(){$("tring").style.transform=`translateZ(${-tR}px) rotateY(${tAng}deg)`}
+function tGo(i,inst){const n=tList.length;tCur=((i%n)+n)%n;const end=tAng+(((-tCur*tStep-tAng)%360+540)%360-180);$("tcap").textContent=tList[tCur].name+" · "+(tCur+1)+" of "+n;
+  if(inst||matchMedia("(prefers-reduced-motion:reduce)").matches){tAng=end;tPaint();return}const s0=tAng,t0=performance.now();
+  (function a(now){const k=Math.min(1,(now-t0)/550);tAng=s0+(end-s0)*(1-Math.pow(1-k,3));tPaint();if(k<1&&!tDrag)requestAnimationFrame(a)})(t0)}
+$("tg").addEventListener("pointerdown",e=>{tDrag={x:e.clientX,a:tAng,m:0}});
+addEventListener("pointermove",e=>{if(!tDrag)return;const dx=e.clientX-tDrag.x;tDrag.m=Math.max(tDrag.m,Math.abs(dx));if(tDrag.m>6){tAng=tDrag.a+dx*.35;tPaint()}});
+addEventListener("pointerup",e=>{if(!tDrag)return;const d=tDrag;tDrag=null;if(d.m<=6){const c=e.target.closest&&e.target.closest(".tc");if(c){tGo(+c.dataset.i);pickTpl(c.dataset.t)}return}tGo(Math.round(-tAng/tStep))});
+$("tprv").onclick=()=>tGo(tCur-1);$("tnxt").onclick=()=>tGo(tCur+1);
 function pickTpl(id){const t=ZH_TPL.find(x=>x.id===id);
   if(!data||ZH_TPL.find(x=>x.id===data.tpl).occ!==t.occ&&data.sample!==false){data=ZHSample(id)}else{data.tpl=id}
-  renderTg();fillForm();save();toast(t.name+" selected");}
+  $("tring").querySelectorAll(".tc").forEach(c=>c.setAttribute("aria-pressed",c.dataset.t===id));fillForm();save();toast(t.name+" selected");}
 
 /* ---------- details form ---------- */
 const df=$("df");
@@ -390,7 +433,14 @@ async function ppReturn(){const q=new URLSearchParams(location.search);if(!q.get
   const {data:r,error}=await sb.functions.invoke("inv-paypal",{body:{action:"capture",invite:inv.id,order}});
   if(error||!r||!r.ok){toast("We couldn't confirm the payment. Message us on WhatsApp +"+C.whatsapp+" with your PayPal receipt.");show("publish");return}
   const u=await sb.from("inv_invites").select().eq("id",inv.id).single();if(u.data)inv=u.data;toast("Paid! Your invitation is live.");show("publish")}
-async function renderShare(){const url=C.site+"/i.html?id="+inv.id;$("lnk").value=url;$("open").href=url;
+function celebrate(){if(!inv)return;try{const k="zhinv-cele-"+inv.id;if(localStorage.getItem(k))return;localStorage.setItem(k,"1")}catch(e){}
+  const n=(data.a||"")+(data.b?" & "+data.b:"");const el=document.createElement("div");el.className="cele";el.setAttribute("role","dialog");el.setAttribute("aria-label","Published");
+  el.innerHTML=`<canvas></canvas><div class="ev"><div class="bk"></div><div class="cd2">${esc(n)}</div><div class="fr"></div><div class="lid"></div><div class="wax">ZH</div></div><div class="msg"><h2>Sealed and live!</h2><p>Your invitation is ready to share.</p><button class="btn">Share it now</button></div>`;
+  document.body.appendChild(el);el.querySelector(".btn").onclick=()=>el.remove();
+  const cv=el.querySelector("canvas"),cx=cv.getContext("2d");cv.width=innerWidth;cv.height=innerHeight;const cols=["#f8e7b8","#d4a85a","#fbe9b5","#e9b7b0","#ffffff"];
+  const P=[...Array(160)].map(()=>({x:innerWidth/2,y:innerHeight*.45,vx:(Math.random()-.5)*14,vy:-Math.random()*16-4,r:Math.random()*6+3,c:cols[Math.random()*5|0],a:Math.random()*6,s:(Math.random()-.5)*.3}));let f=0;
+  setTimeout(function tick(){cx.clearRect(0,0,cv.width,cv.height);P.forEach(p=>{p.vy+=.35;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=p.s;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=p.c;cx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);cx.restore()});if(++f<200&&el.isConnected)requestAnimationFrame(tick)},2300)}
+async function renderShare(){celebrate();const url=C.site+"/i.html?id="+inv.id;$("lnk").value=url;$("open").href=url;
   const n=(data.a||"")+(data.b?" & "+data.b:"");$("wa").href="https://wa.me/?text="+encodeURIComponent("You're invited! "+n+"\n"+url);
   $("qr").innerHTML="";try{new QRCode($("qr"),{text:url,width:400,height:400,colorDark:"#2a1630",colorLight:"#ffffff"})}catch(e){}
   const {data:rs}=await sb.from("inv_rsvps").select("*").eq("invite_id",inv.id).order("created_at",{ascending:false});

@@ -124,7 +124,7 @@ function body(t,d,L,lang){
   const S=d.show||{},a=esc(d.a),b=esc(d.b);
   const orn=`<svg class="orn" viewBox="0 0 160 20" aria-hidden="true"><path d="M0 10h62M98 10h62" stroke="currentColor"/><path d="M80 1l9 9-9 9-9-9z" fill="none" stroke="currentColor"/><circle cx="80" cy="10" r="2.5" fill="currentColor"/></svg>`;
   const day=fmtDate(d.date,lang,{weekday:"long"}),dt=fmtDate(d.date,lang,{day:"numeric",month:"long",year:"numeric"}),tm=fmtTime(d.time,lang);
-  let h=`<section class="hero"><img src="${esc(t.art)}" alt="" onerror="this.remove()"><div class="ht">
+  let h=`<section class="hero"><img src="${esc(t.art)}" alt="" onerror="this.remove()"><div class="hp" aria-hidden="true"></div><div class="ht">
   <p>${esc(d.intro)}</p><h1 class="nm">${a}${b?`<i>&amp;</i>${b}`:""}</h1><p>${esc(d.request)}</p>
   <button class="down" aria-label="Scroll"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button></div>${d.sample?`<p class="samp">Sample text · edit everything in the editor</p>`:""}</section>`;
   if(S.quote&&d.quote)h+=`<section class="s rv">${orn}<p class="qt" dir="auto">${esc(d.quote)}</p>${d.quoteTr?`<p class="tr">${esc(d.quoteTr)}</p>`:""}${d.quoteRef?`<p class="ref">${esc(d.quoteRef)}</p>`:""}</section>`;
@@ -158,7 +158,11 @@ body.lock{overflow:hidden;height:100svh}
 h2{font:600 clamp(28px,8vw,38px)/1.15 var(--head);margin:0 0 14px;text-align:center;color:var(--acc)}
 .hero{position:relative;height:100svh;overflow:hidden;display:grid;place-items:center;background:linear-gradient(180deg,var(--env2),var(--bg))}
 .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.22);transition:transform 9s cubic-bezier(.2,.6,.2,1)}
-.opened .hero img{transform:scale(1.02)}
+.opened .hero img{transform:scale(1.08)}
+.hero img{translate:calc(var(--px,0)*-22px) calc(var(--py,0)*-16px)}
+.hp{position:absolute;inset:-20px;z-index:1;pointer-events:none;translate:calc(var(--px,0)*12px) calc(var(--py,0)*9px);background-image:radial-gradient(circle,rgba(255,236,180,.9) 0 1.5px,transparent 2.5px),radial-gradient(circle,rgba(255,236,180,.6) 0 1px,transparent 2px),radial-gradient(circle,rgba(255,255,255,.7) 0 1px,transparent 2px);background-size:140px 160px,90px 110px,210px 190px;background-position:10px 20px,50px 70px,120px 30px;animation:twk 4s ease-in-out infinite alternate;mix-blend-mode:screen}
+@keyframes twk{from{opacity:.35}to{opacity:.9}}
+.ht{transform:perspective(900px) rotateY(calc(var(--px,0)*8deg)) rotateX(calc(var(--py,0)*-6deg)) translateZ(0);translate:calc(var(--px,0)*10px) calc(var(--py,0)*8px);transition:transform .2s ease-out}
 .hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 42% 36% at 50% 46%,var(--glow),transparent 72%),linear-gradient(transparent 72%,var(--bg))}
 .ht{position:relative;z-index:2;text-align:center;margin-top:-4vh;padding:0 18px;max-width:330px}
 .ht p{margin:0;font:500 15px/1.5 var(--head);color:var(--hink)}
@@ -193,8 +197,12 @@ section.s{padding:60px 20px;max-width:560px;margin:0 auto;text-align:center}
 .g .on{color:#fff;font-weight:600}.g .on::before{content:"";position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:var(--acc);z-index:-1;box-shadow:0 0 0 4px color-mix(in srgb,var(--gold) 30%,transparent)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:24px;background:var(--acc);color:#fff;text-decoration:none;font-weight:500;border:0;cursor:pointer;margin-top:18px;font-size:16px}
 .cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:26px}
-.cd div{background:#fff;color:#3a3230;border-radius:10px;padding:14px 0;box-shadow:0 10px 24px -16px rgba(0,0,0,.35)}
-.cd b{display:block;font:600 30px/1 var(--head);color:var(--acc)}.cd small{font-size:13px;opacity:.7}
+.cd div{position:relative;background:linear-gradient(180deg,#2b2226 0 50%,#1d1619 50% 100%);color:#fff;border-radius:12px;padding:16px 0 10px;box-shadow:0 14px 26px -14px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.12);perspective:300px}
+.cd div::after{content:"";position:absolute;left:0;right:0;top:calc(50% - 10px);height:1px;background:rgba(0,0,0,.6);box-shadow:0 1px 0 rgba(255,255,255,.06)}
+.cd b{display:block;font:600 34px/1 var(--head);color:var(--gold);transform-origin:50% 60%;backface-visibility:hidden}
+.cd b.fl{animation:flipd .55s cubic-bezier(.3,1.3,.5,1)}
+@keyframes flipd{0%{transform:rotateX(-100deg);opacity:.3}100%{transform:none;opacity:1}}
+.cd small{font-size:13px;opacity:.7;display:block;margin-top:8px}
 .tl{list-style:none;margin:0;padding:0;text-align:start;position:relative}
 .tl::before{content:"";position:absolute;top:8px;bottom:8px;inset-inline-start:86px;width:1px;background:var(--gold);opacity:.6}
 .tl li{display:grid;grid-template-columns:74px minmax(0,1fr);gap:26px;padding:12px 0;position:relative}
@@ -249,7 +257,7 @@ function scratch(box){const cv=box.querySelector("canvas"),cx=cv.getContext("2d"
  cv.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" ")box.classList.add("done")})}
 
 function countdown(d){const els=document.querySelectorAll("[data-cd]");if(!els.length)return;const target=new Date(d.date+"T"+(d.time||"12:00")+":00").getTime();
- const p=v=>String(v).padStart(2,"0");const tick=()=>{const s=Math.max(0,Math.floor((target-Date.now())/1000));const v={d:Math.floor(s/86400),h:p(Math.floor(s%86400/3600)),m:p(Math.floor(s%3600/60)),s:p(s%60)};els.forEach(e=>e.textContent=v[e.dataset.cd])};tick();setInterval(tick,1000)}
+ const p=v=>String(v).padStart(2,"0");const tick=()=>{const s=Math.max(0,Math.floor((target-Date.now())/1000));const v={d:Math.floor(s/86400),h:p(Math.floor(s%86400/3600)),m:p(Math.floor(s%3600/60)),s:p(s%60)};els.forEach(e=>{const nv=String(v[e.dataset.cd]);if(e.textContent!==nv){e.textContent=nv;e.classList.remove("fl");void e.offsetWidth;e.classList.add("fl")}})};tick();setInterval(tick,1000)}
 
 /* ---------- public API ---------- */
 window.ZHRender=function(root,data,opts){
@@ -277,6 +285,12 @@ window.ZHRender=function(root,data,opts){
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
  root.querySelectorAll(".rv").forEach(s=>io.observe(s));
  root.querySelectorAll(".scr").forEach(scratch);countdown(data);
+ const hero=root.querySelector(".hero");if(hero&&!rm){let tx=0,ty=0,cx=0,cy=0;
+  const set=(x,y)=>{tx=Math.max(-1,Math.min(1,x));ty=Math.max(-1,Math.min(1,y))};
+  hero.addEventListener("pointermove",e=>{const r=hero.getBoundingClientRect();set((e.clientX-r.left)/r.width*2-1,(e.clientY-r.top)/r.height*2-1)});
+  hero.addEventListener("pointerleave",()=>set(0,0));
+  if(!window.__zhOri){window.__zhOri=1;addEventListener("deviceorientation",e=>{if(e.gamma!=null)window.__zhTilt=[e.gamma/30,(e.beta-45)/30]})}
+  (function lp(){if(!hero.isConnected)return;if(window.__zhTilt)set(window.__zhTilt[0],window.__zhTilt[1]);cx+=(tx-cx)*.08;cy+=(ty-cy)*.08;hero.style.setProperty("--px",cx.toFixed(3));hero.style.setProperty("--py",cy.toFixed(3));requestAnimationFrame(lp)})()}
  const ls=root.querySelector(".lsw select");if(ls)ls.onchange=()=>{data.lang=ls.value;ZHRender(root,data,Object.assign({},opts,{skipOpen:true}))};
  const f=root.querySelector(".rf");if(f){let ans="yes";
   f.querySelectorAll(".ch button").forEach(b=>b.onclick=()=>{ans=b.dataset.a;f.querySelectorAll(".ch button").forEach(x=>x.setAttribute("aria-pressed",x===b));f.querySelector(".cl").hidden=ans==="no"});

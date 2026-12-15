@@ -7,131 +7,127 @@
 <meta name="description" content="Create a cinematic 3D digital invitation in minutes. Wax-seal, door and curtain openings, scratch-to-reveal date, countdown, map, RSVP and 11 languages. Share by WhatsApp link and QR code.">
 <meta property="og:title" content="ZH Invites · 3D digital invitations">
 <meta property="og:description" content="Wedding, Nikah, engagement, birthday, baby shower, Eid and house warming invitations that open like a film.">
+<meta property="og:image" content="https://zh-invites.zhsurprise.workers.dev/logo.png">
 <meta name="theme-color" content="#120a1a">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="logo-180.png" type="image/png">
+<link rel="apple-touch-icon" href="logo-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Pinyon+Script&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Pinyon+Script&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--night:#120a1a;--velvet:#1f1129;--plum:#2e1a3a;--rose:#e9b7b0;--ivory:#f6ede8;--mute:#bfaebf;--gold:#e2c07a;--goldG:linear-gradient(120deg,#f8e7b8 0%,#d4a85a 35%,#fbe9b5 55%,#a97c34 100%);--line:rgba(226,192,122,.22);--glass:rgba(255,255,255,.055)}
+:root{--night:#120a1a;--rose:#e9b7b0;--ivory:#f6ede8;--mute:#c4b3c4;--gold:#e2c07a;--goldG:linear-gradient(120deg,#f8e7b8 0%,#d4a85a 35%,#fbe9b5 55%,#a97c34 100%);--line:rgba(226,192,122,.22);--glass:rgba(255,255,255,.055)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:70px;background:var(--night)}
-body{margin:0;background:radial-gradient(120% 60% at 50% 0%,#2a1636 0%,var(--night) 60%) fixed,var(--night);color:var(--ivory);font:17px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--night);color:var(--ivory);font:17px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Cormorant Garamond",serif;font-weight:600;line-height:1.06;margin:0}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:26px;background:var(--goldG);background-size:200% 100%;color:#2a1630;font-weight:600;text-decoration:none;border:0;cursor:pointer;box-shadow:0 10px 30px -10px rgba(226,192,122,.6),inset 0 1px 0 rgba(255,255,255,.6);transition:background-position .6s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 28px;border-radius:26px;background:var(--goldG);background-size:200% 100%;color:#2a1630;font-weight:600;text-decoration:none;border:0;cursor:pointer;box-shadow:0 10px 30px -10px rgba(226,192,122,.6),inset 0 1px 0 rgba(255,255,255,.6);transition:background-position .6s}
 .btn:hover{background-position:100% 0}
-.btn.o{background:none;color:var(--ivory);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.o{background:rgba(18,10,26,.4);backdrop-filter:blur(8px);color:var(--ivory);box-shadow:inset 0 0 0 1.5px var(--line)}
 .wrap{max-width:1180px;margin:0 auto;padding:0 18px}
 .gt{background:var(--goldG);-webkit-background-clip:text;background-clip:text;color:transparent}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block;pointer-events:none;background:radial-gradient(120% 70% at 50% 0%,#2a1636 0%,var(--night) 65%)}
+main,footer,.story{position:relative;z-index:1}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<canvas id="bg" aria-hidden="true"></canvas>
 
 <style>
-nav.n{position:fixed;top:0;left:0;right:0;z-index:30;padding-top:env(safe-area-inset-top);transition:background .4s,backdrop-filter .4s}
+nav.n{position:fixed;top:0;left:0;right:0;z-index:30;padding-top:env(safe-area-inset-top);transition:background .4s}
 nav.n.s{background:rgba(18,10,26,.78);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
-nav.n .wrap{display:flex;align-items:center;gap:18px;min-height:64px}
-.logo{font:400 32px "Pinyon Script",cursive;text-decoration:none;margin-inline-end:auto}
+nav.n .wrap{display:flex;align-items:center;gap:16px;min-height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;margin-inline-end:auto}
+.logo img{width:40px;height:40px;border-radius:11px;box-shadow:0 4px 14px rgba(0,0,0,.5)}
+.logo span{font:400 30px "Pinyon Script",cursive}
 .nl{display:flex;gap:20px;font-size:15px}.nl a{text-decoration:none;color:var(--mute)}.nl a:hover{color:var(--ivory)}
 nav.n .btn{min-height:42px;padding:0 18px;font-size:15px}
 @media(max-width:760px){.nl{display:none}}
 </style>
-<nav class="n" id="nav"><div class="wrap"><a class="logo gt" href="./">ZH Invites</a><div class="nl"><a href="#sample">Live sample</a><a href="#designs">Designs</a><a href="#how">How it works</a><a href="#price">Price</a></div><a class="btn" href="create.html">Create invite</a></div></nav>
+<nav class="n" id="nav"><div class="wrap"><a class="logo" href="./"><img src="logo-180.png" alt="" width="40" height="40"><span class="gt">ZH Invites</span></a><div class="nl"><a href="#designs">Designs</a><a href="#how">How it works</a><a href="#price">Price</a><a href="#app">App</a></div><a class="btn" href="create.html">Create invite</a></div></nav>
 
 <style>
-.hero{position:relative;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;padding:calc(84px + env(safe-area-inset-top)) 0 34px;overflow:hidden}
-.hero h1{font-size:clamp(42px,8.4vw,84px);text-align:center;letter-spacing:-.01em;padding:0 16px}
-.hero h1 em{font-style:italic;display:block}
-.stage{position:relative;min-height:min(48svh,440px)}
-#gl{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:pointer;touch-action:pan-y}
-.tapcue{position:absolute;left:0;right:0;bottom:6%;text-align:center;font-size:14px;color:var(--mute);pointer-events:none;transition:opacity .5s}
-.tapcue::before{content:"";display:block;width:10px;height:10px;margin:0 auto 8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 0 rgba(226,192,122,.6);animation:ping 1.8s infinite}
-@keyframes ping{70%{box-shadow:0 0 0 16px rgba(226,192,122,0)}100%{box-shadow:0 0 0 0 rgba(226,192,122,0)}}
-.hb{text-align:center;padding:0 18px}
-.hb p{font-size:18px;color:var(--mute);max-width:560px;margin:0 auto 22px}
-.cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
-.stats{display:flex;justify-content:center;gap:34px;margin-top:26px;font-size:14px;color:var(--mute)}
-.stats b{display:block;font:600 34px/1 "Cormorant Garamond",serif}
-.nogl .stage{display:none}
+.story{height:330vh}
+.sticky{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center}
+.ttl{position:absolute;top:calc(88px + env(safe-area-inset-top));left:0;right:0;text-align:center;padding:0 16px;transition:opacity .3s,transform .3s}
+.ttl h1{font-size:clamp(42px,8.4vw,84px);letter-spacing:-.01em}
+.ttl h1 em{font-style:italic;display:block}
+.cap{position:absolute;bottom:calc(34px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;padding:0 20px;pointer-events:none}
+.cap p{margin:0 auto;max-width:420px;font:500 19px/1.4 "Cormorant Garamond",serif;color:var(--ivory);min-height:54px}
+.cap small{display:block;margin-top:10px;font:400 14px Jost;color:var(--mute)}
+.cap small::before{content:"";display:block;width:2px;height:26px;margin:0 auto 6px;background:linear-gradient(var(--gold),transparent);animation:drip 1.6s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.ph{position:absolute;left:50%;top:48%;width:min(290px,68vw);aspect-ratio:9/19;margin-left:calc(min(290px,68vw)/-2);transform:translateY(-50%) scale(.6);opacity:0;pointer-events:none;border-radius:44px;padding:10px;background:linear-gradient(145deg,#3a2a40,#0d0710);box-shadow:0 0 0 1.5px #6b5470,0 50px 100px -20px rgba(0,0,0,.85),0 0 140px -20px rgba(226,192,122,.45);transition:opacity .5s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.ph.on{opacity:1;transform:translateY(-50%) scale(1);pointer-events:auto}
+.ph iframe{width:100%;height:100%;border:0;border-radius:34px;background:#111}
+.ph::before{content:"";position:absolute;top:20px;left:50%;width:88px;height:22px;margin-left:-44px;border-radius:12px;background:#0a050c;z-index:2}
+.skip{position:absolute;right:14px;bottom:calc(24px + env(safe-area-inset-bottom));min-height:40px;padding:0 14px;border-radius:20px;border:0;background:rgba(18,10,26,.5);box-shadow:inset 0 0 0 1px var(--line);color:var(--mute);font:14px Jost;cursor:pointer;z-index:3}
+.nogl .story{height:auto}.nogl .sticky{position:relative;height:auto;padding:120px 0 40px;display:block}.nogl .ttl,.nogl .cap{position:relative;top:auto;bottom:auto}.nogl .ph{position:relative;left:auto;top:auto;margin:30px auto;transform:none;opacity:1;pointer-events:auto}.nogl .skip{display:none}
 </style>
-<header class="hero">
-<h1>Invitations that <em class="gt">open like a film</em></h1>
-<div class="stage"><canvas id="gl" aria-label="3D envelope. Tap to open it."></canvas><p class="tapcue" id="cue">Tap the envelope</p></div>
-<div class="hb">
-<p>A wax seal breaks, doors swing open, your names appear in gold. Make a 3D digital invitation from your phone and share it on WhatsApp.</p>
-<div class="cta"><a class="btn" href="create.html">Create your invitation</a><a class="btn o" href="#sample">Watch a live sample</a></div>
-<div class="stats"><span><b class="gt">27</b>designs</span><span><b class="gt">9</b>occasions</span><span><b class="gt">11</b>languages</span></div>
+<section class="story" id="story">
+<div class="sticky">
+<div class="ttl" id="ttl"><h1>Invitations that <em class="gt">open like a film</em></h1></div>
+<div class="ph" id="ph"><iframe id="phf" title="Live sample invitation" data-src="i.html?demo=nikah-blush"></iframe></div>
+<div class="cap"><p id="capT">Scroll to break the seal</p><small id="capS">Scroll or tap the envelope</small></div>
+<button class="skip" id="skip">Skip intro</button>
 </div>
-</header>
+</section>
 
 <style>
 section.b{padding:90px 0}
-.hd{max-width:660px;margin:0 auto 36px;text-align:center}
+.hd{max-width:680px;margin:0 auto 34px;text-align:center}
 .hd h2{font-size:clamp(36px,5.6vw,56px)}.hd p{margin:12px 0 0;color:var(--mute)}
-.sample .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:50px;align-items:center}
-.sample .hd{text-align:start;margin:0}
-.phone{justify-self:center;width:min(320px,82vw);aspect-ratio:9/19;border-radius:46px;padding:11px;background:linear-gradient(145deg,#3a2a40,#0d0710);box-shadow:0 0 0 1.5px #6b5470,0 50px 100px -20px rgba(0,0,0,.8),0 0 140px -20px rgba(226,192,122,.35);position:relative;transform:perspective(1400px) rotateY(-14deg) rotateX(4deg);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-.phone:hover,.phone.flat{transform:perspective(1400px) rotateY(0) rotateX(0)}
-.phone iframe{width:100%;height:100%;border:0;border-radius:36px;background:#111}
-.phone::before{content:"";position:absolute;top:21px;left:50%;width:92px;height:24px;margin-left:-46px;border-radius:14px;background:#0a050c;z-index:2}
-.pts{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:14px}
-.pts li{display:flex;gap:14px;align-items:flex-start}
-.pts i{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--glass);box-shadow:inset 0 0 0 1px var(--line);font-style:normal;color:var(--gold);font-size:15px}
-.pts b{display:block;font-weight:500}.pts span{color:var(--mute);font-size:15px}
-@media(max-width:860px){.sample .wrap{grid-template-columns:1fr}.sample .hd{text-align:center}.phone{transform:none}}
+.intro{padding-top:30px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.stats{display:flex;justify-content:center;gap:34px;margin-top:26px;font-size:14px;color:var(--mute)}
+.stats b{display:block;font:600 36px/1 "Cormorant Garamond",serif}
 </style>
 <main>
-<section class="b sample" id="sample"><div class="wrap">
-<div class="hd"><h2>Tap the seal and see what your guests see</h2><p>This is a real invitation running live. Break the seal, scroll through, scratch the gold heart, try the RSVP.</p>
-<ul class="pts">
-<li><i>✦</i><div><b>Cinematic opening</b><span>Seal and light burst, palace doors, velvet curtains or an envelope letter.</span></div></li>
-<li><i>♡</i><div><b>Scratch to reveal the date</b><span>Guests rub a gold heart to discover your day.</span></div></li>
-<li><i>◷</i><div><b>Countdown, calendar and map</b><span>One tap to save the date and get directions.</span></div></li>
-<li><i>✓</i><div><b>RSVP replies</b><span>See who is coming and how many guests.</span></div></li>
-</ul></div>
-<div class="phone" id="phone"><iframe src="i.html?demo=nikah-blush" title="Live sample invitation" loading="lazy"></iframe></div>
+<section class="b intro"><div class="wrap">
+<div class="hd"><h2>Your guests open it. Their jaw drops.</h2><p>A wax seal breaks, doors swing open, your names appear in gold. Make a 3D digital invitation from your phone and share it on WhatsApp.</p></div>
+<div class="cta"><a class="btn" href="create.html">Create your invitation</a><a class="btn o" href="#designs">See the designs</a></div>
+<div class="stats"><span><b class="gt">27</b>designs</span><span><b class="gt">9</b>occasions</span><span><b class="gt">11</b>languages</span></div>
 </div></section>
 
 <style>
-.occ{display:flex;gap:8px;overflow-x:auto;padding:4px 18px 18px;scrollbar-width:none;justify-content:safe center}
-.occ button{flex:none;min-height:44px;padding:0 16px;border-radius:22px;border:0;background:var(--glass);box-shadow:inset 0 0 0 1px var(--line);color:var(--ivory);cursor:pointer;font:inherit;font-size:15px;white-space:nowrap}
+.occ{display:flex;gap:8px;overflow-x:auto;padding:4px 18px 10px;scrollbar-width:none;justify-content:safe center}
+.occ::-webkit-scrollbar{display:none}
+.occ button{flex:none;min-height:44px;padding:0 16px;border-radius:22px;border:0;background:rgba(18,10,26,.55);backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px var(--line);color:var(--ivory);cursor:pointer;font:inherit;font-size:15px;white-space:nowrap}
 .occ button[aria-pressed=true]{background:var(--goldG);color:#2a1630;box-shadow:none;font-weight:600}
-.cfw{position:relative}
-.cf{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;perspective:1100px;padding:30px calc(50% - 130px) 50px;scrollbar-width:none}
-.cf::-webkit-scrollbar,.occ::-webkit-scrollbar{display:none}
-.cf article{flex:none;width:260px;aspect-ratio:3/4.5;scroll-snap-align:center;position:relative;border-radius:22px;overflow:hidden;transform-style:preserve-3d;will-change:transform;box-shadow:0 30px 60px -24px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.08)}
-.cf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.cf .sh{position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.22) 0%,transparent 30%);pointer-events:none;mix-blend-mode:overlay}
-.cf .in{position:absolute;inset:auto 0 0;padding:60px 18px 18px;background:linear-gradient(transparent,rgba(10,5,14,.9))}
-.cf h3{font-size:28px}.cf small{color:var(--mute);font-size:14px}
-.cf .ac{display:flex;gap:8px;margin-top:14px}.cf .ac a{flex:1;min-height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;text-decoration:none}
-.cf .ac a:first-child{box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)}.cf .ac a:last-child{background:var(--goldG);color:#2a1630}
-.cf em{position:absolute;top:14px;inset-inline-start:14px;background:rgba(18,10,26,.7);backdrop-filter:blur(6px);color:var(--gold);border-radius:12px;padding:3px 10px;font:500 13px Jost;font-style:normal;box-shadow:inset 0 0 0 1px var(--line)}
-.cfn{display:flex;justify-content:center;gap:12px}
-.cfn button{width:48px;height:48px;border-radius:50%;border:0;background:var(--glass);box-shadow:inset 0 0 0 1px var(--line);color:var(--gold);font-size:20px;cursor:pointer}
-.cfc{text-align:center;color:var(--mute);font-size:14px;margin:12px 0 0}
+.ringv{position:relative;height:min(520px,118vw);perspective:850px;perspective-origin:50% 40%;overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.ringv:active{cursor:grabbing}
+.ring{position:absolute;left:50%;top:46%;width:0;height:0;transform-style:preserve-3d}
+.rc{position:absolute;width:var(--cw);aspect-ratio:3/4.5;left:calc(var(--cw)/-2);top:calc(var(--cw)*-.75);border-radius:20px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 30px 50px -20px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.1);transition:box-shadow .3s}
+.rc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.rc .in{position:absolute;inset:auto 0 0;padding:50px 14px 14px;background:linear-gradient(transparent,rgba(10,5,14,.92))}
+.rc h3{font-size:24px}.rc small{color:var(--mute);font-size:13px}
+.rc em{position:absolute;top:12px;inset-inline-start:12px;background:rgba(18,10,26,.72);color:var(--gold);border-radius:12px;padding:2px 9px;font:500 13px Jost;font-style:normal}
+.rc.front{box-shadow:0 0 0 2px var(--gold),0 40px 80px -20px rgba(226,192,122,.5)}
+.pick{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:-10px;padding:0 12px}
+.pick h3{font-size:30px;text-align:center}.pick p{margin:0;color:var(--mute);font-size:14px;text-align:center}
+.pick .row{display:flex;gap:10px;align-items:center}
+.rb{width:50px;height:50px;flex:none;border-radius:50%;border:0;background:rgba(18,10,26,.6);box-shadow:inset 0 0 0 1px var(--line);color:var(--gold);font-size:22px;cursor:pointer}
+.pick .btn{min-height:48px;padding:0 20px}
 </style>
 <section class="b" id="designs">
-<div class="hd wrap"><h2>Twenty-seven designs, each with its own entrance</h2><p>Swipe through. Preview any design with sample text, then make it yours.</p></div>
+<div class="hd wrap"><h2>Twenty-seven designs on a golden carousel</h2><p>Spin it with your finger. Tap a design to bring it forward.</p></div>
 <div class="occ" id="occ"></div>
-<div class="cfw"><div class="cf" id="cf" tabindex="0" aria-label="Designs"></div></div>
-<div class="cfn"><button id="prv" aria-label="Previous design">‹</button><button id="nxt" aria-label="Next design">›</button></div>
-<p class="cfc" id="cfc"></p>
+<div class="ringv" id="ringv" tabindex="0" aria-label="Design carousel. Use left and right arrows to turn."><div class="ring" id="ring"></div></div>
+<div class="pick"><h3 id="pkN"></h3><p id="pkO"></p><div class="row"><button class="rb" id="prv" aria-label="Previous design">‹</button><a class="btn o" id="pkP" target="_blank" rel="noopener">Preview</a><a class="btn" id="pkU">Use this</a><button class="rb" id="nxt" aria-label="Next design">›</button></div></div>
 </section>
 
 <style>
 .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:s;perspective:1200px}
-.card3{background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border-radius:22px;padding:26px 22px;box-shadow:inset 0 0 0 1px var(--line),0 30px 60px -30px rgba(0,0,0,.8);backdrop-filter:blur(10px);transform-style:preserve-3d;transition:transform .25s ease-out}
+.card3{background:linear-gradient(160deg,rgba(40,22,52,.75),rgba(18,10,26,.6));border-radius:22px;padding:26px 22px;box-shadow:inset 0 0 0 1px var(--line),0 30px 60px -30px rgba(0,0,0,.8);backdrop-filter:blur(10px);transform-style:preserve-3d;transition:transform .25s ease-out}
 .steps li{counter-increment:s}
 .steps li::before{content:counter(s);display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--goldG);color:#2a1630;font:600 22px "Cormorant Garamond",serif;margin-bottom:16px;transform:translateZ(30px)}
 .steps h3{font-size:26px;margin-bottom:6px}.steps p{margin:0;font-size:15px;color:var(--mute)}
 @media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.steps{grid-template-columns:1fr}}
 .langs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:40px}
-.langs span{padding:8px 14px;border-radius:18px;background:var(--glass);box-shadow:inset 0 0 0 1px var(--line);font-size:15px}
+.langs span{padding:8px 14px;border-radius:18px;background:rgba(18,10,26,.55);backdrop-filter:blur(6px);box-shadow:inset 0 0 0 1px var(--line);font-size:15px}
 </style>
 <section class="b" id="how"><div class="wrap">
 <div class="hd"><h2>Ready in four steps, all from your phone</h2><p>No computer, no app for guests, no design skills.</p></div>
@@ -147,9 +143,9 @@ section.b{padding:90px 0}
 <style>
 .pg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:840px;margin:0 auto;perspective:1200px}
 .pc{padding:34px 28px}
-.pc.p{background:linear-gradient(160deg,rgba(226,192,122,.22),rgba(226,192,122,.04));box-shadow:inset 0 0 0 1.5px rgba(226,192,122,.55),0 40px 80px -30px rgba(226,192,122,.35)}
-.pc h3{font-size:32px}.pc .tag{display:inline-block;font-size:13px;padding:3px 10px;border-radius:10px;background:var(--goldG);color:#2a1630;font-weight:600;margin-inline-start:8px;vertical-align:middle}
-.amt{font:600 46px/1.1 "Cormorant Garamond",serif;margin:14px 0 2px}.amt small{font:400 16px Jost;color:var(--mute)}
+.pc.p{background:linear-gradient(160deg,rgba(226,192,122,.25),rgba(40,22,52,.7));box-shadow:inset 0 0 0 1.5px rgba(226,192,122,.55),0 40px 80px -30px rgba(226,192,122,.35)}
+.pc h3{font-size:32px}.pc .tag{display:inline-block;font-size:13px;padding:3px 10px;border-radius:10px;background:var(--goldG);color:#2a1630;font-weight:600;margin-inline-start:8px;vertical-align:middle;font-family:Jost}
+.amt{font:600 46px/1.1 "Cormorant Garamond",serif;margin:14px 0 2px}.amt small{font:400 16px Jost;color:var(--mute);-webkit-text-fill-color:var(--mute)}
 .pc ul{padding-inline-start:20px;margin:18px 0 26px;color:var(--mute)}.pc li{margin:5px 0}
 .pc .btn{width:100%}.pc:not(.p) .btn{background:none;color:var(--ivory);box-shadow:inset 0 0 0 1.5px var(--line)}
 .pay{text-align:center;margin-top:22px;font-size:15px;color:var(--mute)}
@@ -162,6 +158,20 @@ section.b{padding:90px 0}
 <div class="card3 pc p tilt"><h3>Premium<span class="tag">Popular</span></h3><p class="amt gt">LKR 1,990 <small>/ $13</small></p><ul><li>Everything in Basic</li><li>Photo gallery with 6 photos</li><li>Priority WhatsApp support</li></ul><a class="btn" href="create.html">Start with Premium</a></div>
 </div>
 <p class="pay">Sri Lanka: bank transfer in LKR. Other countries: PayPal or Visa / Mastercard in USD.</p>
+</div></section>
+
+<style>
+.app{display:grid;grid-template-columns:auto minmax(0,1fr);gap:30px;align-items:center;max-width:840px;margin:0 auto;padding:34px 30px}
+.app img{width:132px;height:132px;border-radius:30px;box-shadow:0 24px 50px -16px rgba(0,0,0,.8),0 0 60px -10px rgba(226,192,122,.5);transform:rotate(-6deg)}
+.app h2{font-size:clamp(30px,5vw,44px)}.app p{color:var(--mute);margin:8px 0 18px}
+.app small{display:block;margin-top:10px;color:var(--mute);font-size:13px}
+@media(max-width:600px){.app{grid-template-columns:1fr;text-align:center;justify-items:center}}
+</style>
+<section class="b" id="app"><div class="wrap">
+<div class="card3 app"><img src="logo.png" alt="ZH Invites app icon" width="132" height="132" loading="lazy">
+<div><h2>Get the Android app</h2><p>Create, edit and track replies from your home screen.</p>
+<a class="btn" href="https://github.com/FarhanZaiyu/zh-invites/releases/download/app-latest/ZH-Invites.apk">Download for Android</a>
+<small>APK file. When asked, allow installs from your browser.</small></div></div>
 </div></section>
 
 <style>
@@ -183,118 +193,178 @@ section.b{padding:90px 0}
 </main>
 
 <style>
-footer.f{padding:60px 0 calc(50px + env(safe-area-inset-bottom));border-top:1px solid var(--line);text-align:center}
+footer.f{padding:60px 0 calc(50px + env(safe-area-inset-bottom));text-align:center;background:linear-gradient(transparent,rgba(10,5,14,.9) 30%)}
+.l3{height:170px;perspective:700px;display:grid;place-items:center;margin-bottom:10px}
+.l3 .sp{position:relative;transform-style:preserve-3d;animation:spin 9s linear infinite}
+.l3 span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) translateZ(var(--z));font:700 120px/1 "Cormorant Garamond",serif;letter-spacing:-.04em;white-space:nowrap}
+.l3 span.f{background:var(--goldG);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 3s linear infinite;filter:drop-shadow(0 0 18px rgba(226,192,122,.35))}
+@keyframes spin{to{transform:rotateY(360deg)}}
+@keyframes shine{from{background-position:120% 0}to{background-position:-120% 0}}
 footer.f .big{font-size:clamp(34px,6vw,54px);margin-bottom:22px}
 footer.f p{margin:26px 0 0;color:var(--mute);font-size:15px}
 </style>
-<footer class="f"><div class="wrap"><h2 class="big">Your day deserves an entrance</h2><a class="btn" href="create.html">Create your invitation</a>
+<footer class="f"><div class="wrap">
+<div class="l3" aria-hidden="true"><div class="sp" id="l3"></div></div>
+<h2 class="big">Your day deserves an entrance</h2><a class="btn" href="create.html">Create your invitation</a>
 <p><span class="gt" style="font:400 26px 'Pinyon Script',cursive">ZH Invites</span><br>by The ZH Creative · WhatsApp <a href="https://wa.me/94756633688">+94 75 663 3688</a></p></div></footer>
 
 <script src="templates.js"></script>
 <script>
 {
+const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
-const nav=document.getElementById("nav");addEventListener("scroll",()=>nav.classList.toggle("s",scrollY>30),{passive:true});
+addEventListener("scroll",()=>$("nav").classList.toggle("s",scrollY>30),{passive:true});
 
-/* coverflow gallery */
+/* 3D gold logo: stacked layers make the depth, the front layer carries the shine */
+$("l3").innerHTML=[...Array(14)].map((_,i)=>`<span style="--z:${-i}px;color:hsl(38,${62-i*2}%,${36-i}%)">ZH</span>`).join("")+`<span class="f" style="--z:1px">ZH</span><span style="--z:-14px;color:#d9b46a;transform:translate(-50%,-50%) translateZ(-14px) rotateY(180deg)">ZH</span>`;
+
+/* ---------- 3D design ring ---------- */
 const OPEN={seal:"Seal & light",doors:"Palace doors",curtain:"Curtain",letter:"Envelope"};
-let occ="all";const occ$=document.getElementById("occ"),cf=document.getElementById("cf"),cfc=document.getElementById("cfc");
-function drawOcc(){occ$.innerHTML=[["all",{label:"All",icon:"✦"}],...Object.entries(ZH_OCC)].map(([k,o])=>`<button data-o="${k}" aria-pressed="${k===occ}">${o.icon} ${esc(o.label)}</button>`).join("");
- occ$.querySelectorAll("button").forEach(b=>b.onclick=()=>{occ=b.dataset.o;drawOcc();drawCf()})}
-function drawCf(){const list=ZH_TPL.filter(t=>occ==="all"||t.occ===occ);
- cf.innerHTML=list.map(t=>`<article style="background:linear-gradient(160deg,${t.c.env2},${t.c.env})"><img src="${t.art}" alt="" loading="lazy" onerror="this.remove()"><div class="sh"></div><em>${OPEN[t.open]}</em><div class="in"><h3>${esc(t.name)}</h3><small>${esc(ZH_OCC[t.occ].label)}</small><div class="ac"><a href="i.html?demo=${t.id}" target="_blank" rel="noopener">Preview</a><a href="create.html?tpl=${t.id}">Use this</a></div></div></article>`).join("");
- cf.scrollLeft=0;requestAnimationFrame(flow)}
-function flow(){const r=cf.getBoundingClientRect(),cx=r.left+r.width/2;let best=0,bd=1e9;
- [...cf.children].forEach((a,i)=>{const b=a.getBoundingClientRect(),d=(b.left+b.width/2-cx)/b.width,ad=Math.abs(d);if(ad<bd){bd=ad;best=i}
-  if(rm){a.style.transform="";return}const c=Math.max(-1.6,Math.min(1.6,d));
-  a.style.transform=`translateZ(${-ad*140}px) rotateY(${-c*38}deg) scale(${1-Math.min(ad,2)*.06})`;a.style.zIndex=100-Math.round(ad*10);a.style.opacity=Math.max(.35,1-ad*.28)});
- cfc.textContent=cf.children.length?(best+1)+" of "+cf.children.length:""}
-let fr=0;cf.addEventListener("scroll",()=>{cancelAnimationFrame(fr);fr=requestAnimationFrame(flow)},{passive:true});addEventListener("resize",flow);
-const step=n=>{const w=cf.children[0]?cf.children[0].offsetWidth:260;cf.scrollBy({left:n*w,behavior:rm?"auto":"smooth"})};
-document.getElementById("prv").onclick=()=>step(-1);document.getElementById("nxt").onclick=()=>step(1);
-cf.addEventListener("keydown",e=>{if(e.key==="ArrowRight")step(1);if(e.key==="ArrowLeft")step(-1)});
-drawOcc();drawCf();
+let occ="all",list=[],ang=0,vel=0,cur=0,step=0,R=0,drag=null;
+const ring=$("ring"),rv=$("ringv");
+function drawOcc(){$("occ").innerHTML=[["all",{label:"All",icon:"✦"}],...Object.entries(ZH_OCC)].map(([k,o])=>`<button data-o="${k}" aria-pressed="${k===occ}">${o.icon} ${esc(o.label)}</button>`).join("");
+ $("occ").querySelectorAll("button").forEach(b=>b.onclick=()=>{occ=b.dataset.o;drawOcc();build()})}
+function build(){list=ZH_TPL.filter(t=>occ==="all"||t.occ===occ);const n=list.length;
+ const cw=Math.min(230,Math.max(160,rv.clientWidth*.44));rv.style.setProperty("--cw",cw+"px");
+ const slots=Math.max(n,8);step=360/slots;R=Math.max(cw*.9,(cw/2+14)/Math.tan(Math.PI/slots));
+ ring.innerHTML=list.map((t,i)=>`<div class="rc" data-i="${i}" style="transform:rotateY(${i*step}deg) translateZ(${R}px);background:linear-gradient(160deg,${t.c.env2},${t.c.env})"><img src="${t.art}" alt="" loading="lazy" onerror="this.remove()"><em>${OPEN[t.open]}</em><div class="in"><h3>${esc(t.name)}</h3><small>${esc(ZH_OCC[t.occ].label)}</small></div></div>`).join("");
+ ang=0;vel=0;setCur(0);paint()}
+function paint(){ring.style.transform=`translateZ(${-R}px) rotateY(${ang}deg)`}
+function setCur(i){const n=list.length;cur=((i%n)+n)%n;const t=list[cur];
+ ring.querySelectorAll(".rc").forEach(c=>c.classList.toggle("front",+c.dataset.i===cur));
+ $("pkN").textContent=t.name;$("pkO").textContent=ZH_OCC[t.occ].label+" · "+OPEN[t.open]+" · "+(cur+1)+" of "+n;
+ $("pkP").href="i.html?demo="+t.id;$("pkU").href="create.html?tpl="+t.id}
+function goTo(i,instant){const target=-i*step,d=((target-ang)%360+540)%360-180,end=ang+d;setCur(i);
+ if(rm||instant){ang=end;paint();return}const st=ang,t0=performance.now();
+ (function a(now){const k=Math.min(1,(now-t0)/600),e=1-Math.pow(1-k,3);ang=st+(end-st)*e;paint();if(k<1&&!drag)requestAnimationFrame(a)})(t0)}
+const nearest=()=>Math.round(-ang/step);
+rv.addEventListener("pointerdown",e=>{drag={x:e.clientX,a:ang,moved:0,t:performance.now(),lx:e.clientX};vel=0});
+addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-drag.x;drag.moved=Math.max(drag.moved,Math.abs(dx));if(drag.moved<6)return;
+ ang=drag.a+dx*.28;const now=performance.now();vel=(e.clientX-drag.lx)*.28/Math.max(1,now-drag.t)*16;drag.lx=e.clientX;drag.t=now;paint();setCur(nearest())});
+addEventListener("pointerup",e=>{if(!drag)return;const d=drag;drag=null;
+ if(d.moved<6){const c=e.target.closest&&e.target.closest(".rc");if(c)goTo(+c.dataset.i);return}
+ if(rm||Math.abs(vel)<.5){goTo(nearest());return}
+ (function coast(){vel*=.94;ang+=vel;paint();setCur(nearest());if(Math.abs(vel)>.4&&!drag)requestAnimationFrame(coast);else if(!drag)goTo(nearest())})()});
+$("prv").onclick=()=>goTo(cur-1);$("nxt").onclick=()=>goTo(cur+1);
+rv.addEventListener("keydown",e=>{if(e.key==="ArrowRight")goTo(cur+1);if(e.key==="ArrowLeft")goTo(cur-1)});
+let rw=innerWidth;addEventListener("resize",()=>{if(innerWidth===rw)return;rw=innerWidth;const c=cur;build();goTo(c,true)});
+drawOcc();build();
 
-/* tilt cards */
 if(!rm)document.querySelectorAll(".tilt").forEach(c=>{c.addEventListener("pointermove",e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`rotateY(${x*12}deg) rotateX(${-y*10}deg)`});c.addEventListener("pointerleave",()=>c.style.transform="")});
-const ph=document.getElementById("phone");new IntersectionObserver(es=>es.forEach(e=>ph.classList.toggle("flat",e.intersectionRatio>.6)),{threshold:[0,.6,1]}).observe(ph);
 }
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-/* 3D envelope hero */
-const cv=document.getElementById("gl"),cue=document.getElementById("cue");
-const rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
-let R;try{if(!window.THREE)throw 0;R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){document.body.classList.add("nogl")}
-if(R){
-R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=THREE.sRGBEncoding;
-const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(36,1,.1,100);C.position.set(0,.2,8.6);
-S.add(new THREE.AmbientLight(0xffe2d6,.38));
-const key=new THREE.DirectionalLight(0xfff1dd,.85);key.position.set(3,4,6);S.add(key);
-const rim=new THREE.PointLight(0xe2c07a,1.4,20);rim.position.set(-3,-1,3);S.add(rim);
-const glow=new THREE.PointLight(0xffd98a,0,8);glow.position.set(0,.6,1.4);S.add(glow);
+const $=id=>document.getElementById(id);
+const cv=$("bg"),story=$("story"),ph=$("ph"),phf=$("phf");
+const rm=matchMedia("(prefers-reduced-motion:reduce)").matches,small=innerWidth<640;
+const CAPS=[[0,"Scroll to break the seal","Scroll or tap the envelope"],[.12,"The seal breaks in a burst of gold","Keep scrolling"],[.34,"Your names rise from the envelope","Keep scrolling"],[.62,"…and land on every guest's phone","Tap the seal on the phone to try it"]];
+function storyP(){const r=story.getBoundingClientRect(),h=story.offsetHeight-innerHeight;return Math.max(0,Math.min(1,-r.top/h))}
+function caps(p){let c=CAPS[0];CAPS.forEach(x=>{if(p>=x[0])c=x});if($("capT").textContent!==c[1]){$("capT").textContent=c[1];$("capS").textContent=c[2]}
+ $("ttl").style.opacity=Math.max(0,1-p*5);$("ttl").style.transform=`translateY(${-p*120}px)`;
+ ph.classList.toggle("on",p>.8);if(p>.55&&!phf.src)phf.src=phf.dataset.src;$("skip").hidden=p>.8}
+$("skip").onclick=()=>scrollTo({top:story.offsetTop+story.offsetHeight-innerHeight+2,behavior:rm?"auto":"smooth"});
 
-const W=3.4,H=2.2,env=new THREE.Group();S.add(env);
-const paper=new THREE.MeshStandardMaterial({color:0xe2b6a8,roughness:.75,metalness:.05});
-const paper2=new THREE.MeshStandardMaterial({color:0xd9a898,roughness:.8,metalness:.04,side:THREE.DoubleSide});
-const inner=new THREE.MeshStandardMaterial({color:0xcfa39a,roughness:.9,side:THREE.DoubleSide});
-const back=new THREE.Mesh(new THREE.BoxGeometry(W,H,.04),paper);back.position.z=-.06;env.add(back);
-/* card with names */
+let R;try{if(!window.THREE)throw 0;R=new THREE.WebGLRenderer({canvas:cv,antialias:!small,alpha:true,powerPreference:"high-performance"})}catch(e){document.body.classList.add("nogl")}
+if(!R){addEventListener("scroll",()=>caps(1));caps(1);phf.src=phf.dataset.src}
+if(R){
+R.setPixelRatio(Math.min(devicePixelRatio,small?1.5:2));R.outputEncoding=THREE.sRGBEncoding;
+const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(38,1,.1,120);C.position.set(0,0,9);S.add(C);
+S.fog=new THREE.Fog(0x120a1a,12,34);
+S.add(new THREE.AmbientLight(0xffe2d6,.4));
+const key=new THREE.DirectionalLight(0xfff1dd,.9);key.position.set(3,4,6);C.add(key);
+const rim=new THREE.PointLight(0xe2c07a,1.3,24);rim.position.set(-3,-1,3);C.add(rim);
+const glow=new THREE.PointLight(0xffd98a,0,9);glow.position.set(0,.6,-6.5);C.add(glow);
+
+/* envelope rides with the camera during the story */
+const W=3.4,H=2.2,env=new THREE.Group();env.position.set(0,-.1,-8.6);C.add(env);
+const paper=new THREE.MeshStandardMaterial({color:new THREE.Color(0xe2b6a8).convertSRGBToLinear(),roughness:.75,metalness:.05,transparent:true});
+const paper2=new THREE.MeshStandardMaterial({color:new THREE.Color(0xd9a898).convertSRGBToLinear(),roughness:.8,metalness:.04,side:THREE.DoubleSide,transparent:true});
+const backM=new THREE.Mesh(new THREE.BoxGeometry(W,H,.04),paper);backM.position.z=-.06;env.add(backM);
 const tc=document.createElement("canvas");tc.width=1024;tc.height=640;const tx=tc.getContext("2d");
+const cardTex=new THREE.CanvasTexture(tc);cardTex.encoding=THREE.sRGBEncoding;
 function drawCard(){tx.fillStyle="#fffaf5";tx.fillRect(0,0,1024,640);tx.strokeStyle="#c9a058";tx.lineWidth=4;tx.strokeRect(28,28,968,584);tx.lineWidth=1.5;tx.strokeRect(44,44,936,552);
  tx.fillStyle="#8a6a52";tx.textAlign="center";tx.font="600 40px 'Cormorant Garamond',serif";tx.fillText("Together with their families",512,150);
  tx.fillStyle="#7a4a2a";tx.font="150px 'Pinyon Script',cursive";tx.fillText("Aysha & Imran",512,345);
  tx.fillStyle="#8a6a52";tx.font="600 40px 'Cormorant Garamond',serif";tx.fillText("request the honour of your presence",512,450);
  tx.fillStyle="#b8893f";tx.font="600 34px 'Cormorant Garamond',serif";tx.fillText("✦  14 · 02 · 2027  ✦",512,530);cardTex.needsUpdate=true}
-const cardTex=new THREE.CanvasTexture(tc);cardTex.encoding=THREE.sRGBEncoding;
-const card=new THREE.Mesh(new THREE.PlaneGeometry(W*.9,H*.88),new THREE.MeshStandardMaterial({map:cardTex,roughness:.6}));card.position.z=-.02;env.add(card);
+const cardM=new THREE.MeshStandardMaterial({map:cardTex,roughness:.6,transparent:true});
+const card=new THREE.Mesh(new THREE.PlaneGeometry(W*.9,H*.88),cardM);card.position.z=-.02;env.add(card);
 drawCard();document.fonts&&document.fonts.load("150px 'Pinyon Script'").then(drawCard).catch(()=>{});
-/* front pocket (two side flaps + bottom) */
 const pocket=new THREE.Shape();pocket.moveTo(-W/2,-H/2);pocket.lineTo(W/2,-H/2);pocket.lineTo(W/2,H/2);pocket.lineTo(0,-.05);pocket.lineTo(-W/2,H/2);pocket.lineTo(-W/2,-H/2);
 const front=new THREE.Mesh(new THREE.ShapeGeometry(pocket),paper);front.position.z=.02;env.add(front);
-const edge=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.ShapeGeometry(pocket)),new THREE.LineBasicMaterial({color:0xc69a8c}));edge.position.z=.025;env.add(edge);
-/* top flap hinged at top edge */
 const hinge=new THREE.Group();hinge.position.set(0,H/2,.04);env.add(hinge);
 const fs=new THREE.Shape();fs.moveTo(-W/2,0);fs.lineTo(W/2,0);fs.lineTo(0,-H*.62);fs.lineTo(-W/2,0);
-const flap=new THREE.Mesh(new THREE.ShapeGeometry(fs),paper2);hinge.add(flap);
-const flapIn=new THREE.Mesh(new THREE.ShapeGeometry(fs),inner);flapIn.position.z=-.004;flapIn.rotation.y=Math.PI;flapIn.scale.x=-1;hinge.add(flapIn);
-/* wax seal */
+hinge.add(new THREE.Mesh(new THREE.ShapeGeometry(fs),paper2));
 const sealG=new THREE.Group();sealG.position.set(0,-H*.62+.02,.05);hinge.add(sealG);
-const sealM=new THREE.MeshStandardMaterial({color:0x5e1a26,roughness:.3,metalness:.5,emissive:0x000000});
-const shape=new THREE.Shape();for(let i=0;i<=120;i++){const a=i/120*Math.PI*2,r=.42+.03*Math.sin(a*11);const x=Math.cos(a)*r,y=Math.sin(a)*r;i?shape.lineTo(x,y):shape.moveTo(x,y)}
-const seal=new THREE.Mesh(new THREE.ExtrudeGeometry(shape,{depth:.08,bevelEnabled:true,bevelThickness:.03,bevelSize:.03,bevelSegments:3}),sealM);sealG.add(seal);
-const st=document.createElement("canvas");st.width=st.height=256;const sx=st.getContext("2d");
-function drawSeal(){sx.clearRect(0,0,256,256);sx.strokeStyle="rgba(255,226,170,.75)";sx.lineWidth=5;sx.beginPath();sx.arc(128,128,96,0,7);sx.stroke();sx.fillStyle="rgba(255,226,170,.92)";sx.textAlign="center";sx.textBaseline="middle";sx.font="120px 'Pinyon Script',cursive";sx.fillText("A&I",128,138);sTex.needsUpdate=true}
-const sTex=new THREE.CanvasTexture(st);const sFace=new THREE.Mesh(new THREE.CircleGeometry(.4,48),new THREE.MeshStandardMaterial({map:sTex,transparent:true,roughness:.3,metalness:.6}));sFace.position.z=.115;sealG.add(sFace);
-drawSeal();document.fonts&&document.fonts.load("120px 'Pinyon Script'").then(drawSeal).catch(()=>{});
-/* gold dust */
-const N=window.innerWidth<600?260:520,pos=new Float32Array(N*3),spd=new Float32Array(N);
-for(let i=0;i<N;i++){pos[i*3]=(Math.random()-.5)*14;pos[i*3+1]=(Math.random()-.5)*9;pos[i*3+2]=(Math.random()-.5)*6-1;spd[i]=.002+Math.random()*.006}
-const pg=new THREE.BufferGeometry();pg.setAttribute("position",new THREE.BufferAttribute(pos,3));
-const dot=document.createElement("canvas");dot.width=dot.height=64;const dx=dot.getContext("2d"),gr=dx.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,"rgba(255,236,180,1)");gr.addColorStop(.4,"rgba(226,192,122,.6)");gr.addColorStop(1,"rgba(226,192,122,0)");dx.fillStyle=gr;dx.fillRect(0,0,64,64);
-const dust=new THREE.Points(pg,new THREE.PointsMaterial({size:.09,map:new THREE.CanvasTexture(dot),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));S.add(dust);
+const sealM=new THREE.MeshStandardMaterial({color:new THREE.Color(0x5e1a26).convertSRGBToLinear(),roughness:.3,metalness:.5,transparent:true});
+const sh=new THREE.Shape();for(let i=0;i<=120;i++){const a=i/120*Math.PI*2,r=.42+.03*Math.sin(a*11);i?sh.lineTo(Math.cos(a)*r,Math.sin(a)*r):sh.moveTo(Math.cos(a)*r,Math.sin(a)*r)}
+sealG.add(new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:.08,bevelEnabled:true,bevelThickness:.03,bevelSize:.03,bevelSegments:3}),sealM));
+const st=document.createElement("canvas");st.width=st.height=256;const sx=st.getContext("2d"),sTex=new THREE.CanvasTexture(st);
+function drawSeal(){sx.clearRect(0,0,256,256);sx.strokeStyle="rgba(255,226,170,.75)";sx.lineWidth=5;sx.beginPath();sx.arc(128,128,96,0,7);sx.stroke();sx.fillStyle="rgba(255,226,170,.92)";sx.textAlign="center";sx.textBaseline="middle";sx.font="700 104px 'Cormorant Garamond',serif";sx.fillText("ZH",128,134);sTex.needsUpdate=true}
+const sFace=new THREE.Mesh(new THREE.CircleGeometry(.4,48),new THREE.MeshStandardMaterial({map:sTex,transparent:true,roughness:.3,metalness:.6}));sFace.position.z=.115;sealG.add(sFace);
+drawSeal();document.fonts&&document.fonts.load("700 104px 'Cormorant Garamond'").then(drawSeal).catch(()=>{});
+function sprite(stops){const c=document.createElement("canvas");c.width=c.height=64;const x=c.getContext("2d"),g=x.createRadialGradient(32,32,0,32,32,32);stops.forEach(s=>g.addColorStop(s[0],s[1]));x.fillStyle=g;x.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)}
+const goldDot=sprite([[0,"rgba(255,240,190,1)"],[.35,"rgba(226,192,122,.7)"],[1,"rgba(226,192,122,0)"]]);
+const BN=small?90:160,bpos=new Float32Array(BN*3),bvel=[];for(let i=0;i<BN;i++)bvel.push(new THREE.Vector3(Math.random()-.5,Math.random()-.2,Math.random()-.3).normalize().multiplyScalar(.6+Math.random()*1.6));
+const bgeo=new THREE.BufferGeometry();bgeo.setAttribute("position",new THREE.BufferAttribute(bpos,3));
+const burst=new THREE.Points(bgeo,new THREE.PointsMaterial({size:.12,map:goldDot,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:0}));burst.position.set(0,-H*.12,0);env.add(burst);
 
-let open=0,target=0,tx0=0,ty0=0,mx=0,my=0;
-function size(){const r=cv.getBoundingClientRect();if(!r.width)return;R.setSize(r.width,r.height,false);C.aspect=r.width/r.height;
- const s=Math.min(1,r.width/(r.height*1.05));env.scale.setScalar(s<.75?.92:Math.min(1.1,s*1.15));C.updateProjectionMatrix()}
-new ResizeObserver(size).observe(cv);size();
-cv.addEventListener("pointermove",e=>{const r=cv.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5;my=(e.clientY-r.top)/r.height-.5});
-cv.addEventListener("pointerleave",()=>{mx=my=0});
-cv.addEventListener("click",()=>{target=target?0:1;cue.style.opacity=0;sfx(target)});
-function sfx(o){try{const ac=sfx.ac||(sfx.ac=new (window.AudioContext||window.webkitAudioContext)());(o?[880,1175,1568,2093]:[1046,784]).forEach((f,k)=>{const os=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+k*.11;os.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.04,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+1.4);os.connect(g).connect(ac.destination);os.start(t);os.stop(t+1.5)})}catch(e){}}
-const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
-let visible=true;new IntersectionObserver(e=>visible=e[0].isIntersecting).observe(cv);
-const clock=new THREE.Clock();
-(function loop(){requestAnimationFrame(loop);if(!visible)return;const t=clock.getElapsedTime();
- open+=(target-open)*(rm?1:.045);const o=ease(Math.min(1,open*1.6)),c=ease(Math.max(0,open*1.6-.6)/1);
- hinge.rotation.x=-o*Math.PI*.96;sealG.visible=o<.55;
- card.position.y=Math.min(1,c)*H*.78;card.position.z=-.02+Math.min(1,c)*.5;card.rotation.x=-Math.min(1,c)*.05;
- sealM.emissive.setRGB(open*.6,open*.42,open*.12);glow.intensity=Math.sin(Math.min(1,open)*Math.PI)*2.4;
- tx0+=(mx*.5-tx0)*.06;ty0+=(my*.35-ty0)*.06;
- env.rotation.y=(rm?0:Math.sin(t*.5)*.18)+tx0+open*.0;env.rotation.x=(rm?0:Math.sin(t*.7)*.05)+ty0-.06;env.position.y=(rm?0:Math.sin(t*.9)*.08)-open*.45;
- if(!rm){const p=pg.attributes.position.array;for(let i=0;i<N;i++){p[i*3+1]+=spd[i];if(p[i*3+1]>4.5)p[i*3+1]=-4.5}pg.attributes.position.needsUpdate=true;dust.rotation.y=t*.02}
+/* world decor: gold rings, falling petals, lanterns, gold dust */
+const world=new THREE.Group();S.add(world);
+const goldM=new THREE.MeshStandardMaterial({color:new THREE.Color(0xd4a85a).convertSRGBToLinear(),metalness:.85,roughness:.28,emissive:0x3a2608});
+const decor=[];
+const nR=small?9:16;for(let i=0;i<nR;i++){const m=new THREE.Mesh(new THREE.TorusGeometry(.5+Math.random()*.5,.045+Math.random()*.03,14,64),goldM);
+ m.position.set((Math.random()<.5?-1:1)*(2.2+Math.random()*4),-Math.random()*60+4,-3-Math.random()*16);m.rotation.set(Math.random()*3,Math.random()*3,0);world.add(m);decor.push({m,rx:.2+Math.random()*.5,ry:.1+Math.random()*.4,b:Math.random()*6})}
+const pc=document.createElement("canvas");pc.width=64;pc.height=96;const px=pc.getContext("2d"),pgr=px.createLinearGradient(0,0,0,96);pgr.addColorStop(0,"#ffd9d3");pgr.addColorStop(1,"#d98a8f");px.fillStyle=pgr;px.beginPath();px.moveTo(32,2);px.bezierCurveTo(70,30,56,86,32,94);px.bezierCurveTo(8,86,-6,30,32,2);px.fill();
+const petalM=new THREE.MeshStandardMaterial({map:new THREE.CanvasTexture(pc),transparent:true,side:THREE.DoubleSide,roughness:.8,alphaTest:.1});
+const petalG=new THREE.PlaneGeometry(.22,.33),nP=small?26:50;
+for(let i=0;i<nP;i++){const m=new THREE.Mesh(petalG,petalM);m.position.set((Math.random()-.5)*14,-Math.random()*60+5,-1-Math.random()*14);m.rotation.set(Math.random()*6,Math.random()*6,Math.random()*6);world.add(m);decor.push({m,petal:1,s:.003+Math.random()*.006,w:Math.random()*6,rx:.6+Math.random(),ry:.4+Math.random()})}
+const lanM=new THREE.MeshStandardMaterial({color:new THREE.Color(0x8a5a24).convertSRGBToLinear(),metalness:.7,roughness:.35}),lanGlowM=new THREE.MeshBasicMaterial({color:new THREE.Color(0xffc56b).convertSRGBToLinear()});
+const halo=sprite([[0,"rgba(255,200,110,.9)"],[.4,"rgba(255,170,70,.25)"],[1,"rgba(255,170,70,0)"]]);
+const nL=small?5:9;for(let i=0;i<nL;i++){const g=new THREE.Group();
+ g.add(new THREE.Mesh(new THREE.CylinderGeometry(.22,.26,.55,6,1,true),lanM));g.add(new THREE.Mesh(new THREE.CylinderGeometry(.16,.18,.42,6),lanGlowM));
+ const top=new THREE.Mesh(new THREE.ConeGeometry(.28,.3,6),lanM);top.position.y=.42;g.add(top);
+ const rt=new THREE.Mesh(new THREE.TorusGeometry(.06,.015,6,16),lanM);rt.position.y=.62;g.add(rt);
+ const h=new THREE.Sprite(new THREE.SpriteMaterial({map:halo,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));h.scale.set(1.8,1.8,1);g.add(h);
+ g.position.set((Math.random()<.5?-1:1)*(2.6+Math.random()*3.5),-8-Math.random()*48,-4-Math.random()*12);world.add(g);decor.push({m:g,lantern:1,b:Math.random()*6})}
+const DN=small?220:480,dpos=new Float32Array(DN*3),dsp=new Float32Array(DN);
+for(let i=0;i<DN;i++){dpos[i*3]=(Math.random()-.5)*18;dpos[i*3+1]=-Math.random()*64+6;dpos[i*3+2]=-Math.random()*18;dsp[i]=.002+Math.random()*.005}
+const dgeo=new THREE.BufferGeometry();dgeo.setAttribute("position",new THREE.BufferAttribute(dpos,3));
+world.add(new THREE.Points(dgeo,new THREE.PointsMaterial({size:.08,map:goldDot,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending})));
+
+function size(){R.setSize(innerWidth,innerHeight,false);C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix();env.scale.setScalar(Math.min(1.08,Math.max(.6,innerWidth/innerHeight*1.15)))}
+addEventListener("resize",size);size();
+let mx=0,my=0,tx0=0,ty0=0;
+addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+addEventListener("deviceorientation",e=>{if(e.gamma==null)return;mx=Math.max(-.5,Math.min(.5,e.gamma/60));my=Math.max(-.5,Math.min(.5,(e.beta-40)/80))},{passive:true});
+story.addEventListener("click",e=>{if(e.target.closest(".ph,.skip"))return;const p=storyP(),target=p<.3?.45:.95;scrollTo({top:story.offsetTop+(story.offsetHeight-innerHeight)*target,behavior:rm?"auto":"smooth"})});
+let sfxDone=false;function sfx(){if(sfxDone)return;sfxDone=true;try{const ac=new (window.AudioContext||window.webkitAudioContext)();[880,1175,1568,2093].forEach((f,k)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+k*.11;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.035,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+1.4);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+1.5)})}catch(e){}}
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,cl=(v,a,b)=>Math.max(a,Math.min(b,v)),seg=(p,a,b)=>cl((p-a)/(b-a),0,1);
+let sp=0,visible=true;document.addEventListener("visibilitychange",()=>visible=!document.hidden);
+const clock=new THREE.Clock();let burstT=-1,last=0;
+(function loop(){requestAnimationFrame(loop);if(!visible)return;const t=clock.getElapsedTime(),dt=Math.min(.05,t-last);last=t;
+ const p=storyP();sp+=(p-sp)*(rm?1:.12);caps(p);
+ /* 0-.3 seal breaks and the flap opens, .3-.55 card rises, .55-.84 card flies to the phone */
+ const o=ease(seg(sp,.04,.3)),c=ease(seg(sp,.3,.55)),f=ease(seg(sp,.55,.84));
+ hinge.rotation.x=-o*Math.PI*.96;sealG.visible=o<.5;
+ if(o>.05&&burstT<0){burstT=t;sfx()}if(o<.02)burstT=-1;
+ const bt=burstT<0?0:t-burstT;burst.material.opacity=bt>0&&bt<1.8?1-bt/1.8:0;
+ const ba=bgeo.attributes.position.array;for(let i=0;i<BN;i++){ba[i*3]=bvel[i].x*bt*1.4;ba[i*3+1]=bvel[i].y*bt*1.4-bt*bt*.4;ba[i*3+2]=bvel[i].z*bt}bgeo.attributes.position.needsUpdate=true;
+ sealM.emissive.setRGB(o*.6,o*.42,o*.12);glow.intensity=Math.sin(o*Math.PI)*2.6;
+ card.position.y=c*H*.8-f*H*.8;card.position.z=-.02+c*.6+f*2.4;card.scale.setScalar(1+f*.1);
+ cardM.opacity=1-seg(sp,.8,.87);
+ const envFade=1-seg(sp,.58,.78);paper.opacity=paper2.opacity=sealM.opacity=envFade;
+ env.visible=sp<.92;
+ tx0+=(mx*.5-tx0)*.05;ty0+=(my*.35-ty0)*.05;
+ env.rotation.y=(rm?0:Math.sin(t*.5)*.16)*(1-c)+tx0*(1-f);env.rotation.x=(rm?0:Math.sin(t*.7)*.05)+ty0*(1-f)-.06;env.position.y=-.1+(rm?0:Math.sin(t*.9)*.07)*(1-c)-o*.35+f*.35;
+ C.position.y=-scrollY*.006;C.position.x=tx0*.6;C.rotation.y=-tx0*.04;C.rotation.x=-ty0*.03;
+ if(!rm){decor.forEach(d=>{const m=d.m;if(d.petal){m.position.y-=d.s;m.rotation.x+=d.s*d.rx*2;m.rotation.y+=d.s*d.ry*2;m.position.x+=Math.sin(t+d.w)*.003;if(m.position.y<C.position.y-10)m.position.y=C.position.y+8}
+  else if(d.lantern){m.position.y+=Math.sin(t*.8+d.b)*.0025;m.rotation.y+=.004}
+  else{m.rotation.x+=d.rx*dt;m.rotation.y+=d.ry*dt;m.position.y+=Math.sin(t*.6+d.b)*.002}});
+  for(let i=0;i<DN;i++){dpos[i*3+1]+=dsp[i];if(dpos[i*3+1]>C.position.y+7)dpos[i*3+1]=C.position.y-9}dgeo.attributes.position.needsUpdate=true}
  R.render(S,C)})();
 }
 }
