@@ -5,6 +5,6 @@ window.ZH_CFG={
   whatsapp:"94756633688",
   /* PayPal: paste the live client ID from the PayPal Business account to switch PayPal on */
   paypalClientId:"",
-  price:{basic:{lkr:990,usd:7},premium:{lkr:1990,usd:13}},
+  price:{basic:{lkr:299,usd:6},premium:{lkr:699,usd:9.99}},
   bank:{name:"Sampath Bank",holder:"A. M. Farhan",account:"112452964453",branch:""}
 };
