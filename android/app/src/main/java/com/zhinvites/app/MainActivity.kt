@@ -61,6 +61,7 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var contentFrame: FrameLayout
     private lateinit var webView: WebView
+    private var adminLock: AdminLock? = null
     private lateinit var pageProgress: ProgressBar
     private lateinit var splashOverlay: View
     private lateinit var splashProgress: ProgressBar
@@ -169,6 +170,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
+        adminLock?.onResume()
         if (!webViewDead) webView.onResume()
         registerNetworkCallback()
     }
@@ -183,6 +185,11 @@ class MainActivity : AppCompatActivity() {
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         if (!webViewDead) webView.saveState(outState)
+    }
+
+    override fun onStop() {
+        adminLock?.onStop()
+        super.onStop()
     }
 
     override fun onDestroy() {
@@ -241,6 +248,10 @@ class MainActivity : AppCompatActivity() {
         }
 
         webView.addJavascriptInterface(downloads.bridge, DownloadHelper.JS_NAME)
+        if (BuildConfig.FLAVOR == "admin" && adminLock == null) {
+            adminLock = AdminLock(this, webView, Uri.parse(BuildConfig.START_URL).host ?: "", 0xFFE2C07A.toInt())
+                .also { it.install(findViewById(android.R.id.content)) }
+        }
         if (WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) {
             WebViewCompat.addDocumentStartJavaScript(
                 webView, DownloadHelper.INJECT_SCRIPT, setOf("https://*.zhsurprise.workers.dev")
@@ -329,6 +340,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         override fun onPageFinished(view: WebView, url: String?) {
+            adminLock?.pageFinished(url)
             pageProgress.isVisible = false
             CookieManager.getInstance().flush()
             downloads.trustedPage = WebAppConfig.isInternal(url)
