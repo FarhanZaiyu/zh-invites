@@ -134,7 +134,7 @@ function body(t,d,L,lang){
   <a class="btn" target="_blank" rel="noopener" href="${calLink(d)}">${esc(L.addCal)}</a>
   <div class="cd"><div><b data-cd="d">0</b><small>${esc(L.d)}</small></div><div><b data-cd="h">0</b><small>${esc(L.h)}</small></div><div><b data-cd="m">0</b><small>${esc(L.m)}</small></div><div><b data-cd="s">0</b><small>${esc(L.s)}</small></div></div></section>`}
   if(S.prog&&d.prog&&d.prog.length)h+=`<section class="s rv"><h2>${esc(L.prog)}</h2><ol class="tl">${d.prog.map(r=>`<li><time>${esc(r[0])}</time><div><b>${esc(r[1])}</b><span>${esc(r[2]||"")}</span></div></li>`).join("")}</ol></section>`;
-  if(S.venue&&d.venue){const m=d.map||("https://maps.google.com/?q="+encodeURIComponent(d.venue+" "+(d.address||"")));
+  if(S.venue&&d.venue){const m=/^https?:\/\//i.test(d.map||"")?d.map:("https://maps.google.com/?q="+encodeURIComponent(d.venue+" "+(d.address||"")));
     h+=`<section class="s rv"><h2>${esc(L.ven)}</h2><div class="venue"><div class="map"><svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round"><path d="M-10 120C80 110 140 60 220 70s150 40 200 20"/><path d="M60 -10l40 190"/><path d="M300 -10l-30 190"/></g><path d="M200 40c-12 0-22 10-22 22 0 17 22 38 22 38s22-21 22-38c0-12-10-22-22-22z" fill="var(--acc)"/><circle cx="200" cy="62" r="7" fill="#fff"/></svg></div><div class="vt"><b>${esc(d.venue)}</b><p>${esc(d.address)}</p><p>${esc(day)}, ${esc(dt)} · ${esc(tm)}</p><a class="btn" href="${esc(m)}" target="_blank" rel="noopener">${esc(L.dir)}</a></div></div></section>`}
   if(S.gallery&&d.photos&&d.photos.length)h+=`<section class="s rv"><h2>${esc(L.gal)}</h2><div class="gal">${d.photos.map(p=>`<img src="${esc(p)}" alt="" loading="lazy">`).join("")}</div></section>`;
   if(S.dress&&d.dress)h+=`<section class="s rv"><h2>${esc(L.dress)}</h2><div class="dc">${(d.colors||[]).map(c=>/^#[0-9a-f]{3,8}$/i.test(c)?`<i style="background:${c}"></i>`:"").join("")}</div><p class="sub">${esc(d.dress)}</p></section>`;
@@ -149,7 +149,7 @@ function body(t,d,L,lang){
 function calGrid(iso,lang){const d=new Date(iso+"T12:00:00"),y=d.getFullYear(),m=d.getMonth(),first=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate();
   const wk=[...Array(7)].map((_,i)=>{try{return new Intl.DateTimeFormat(lang,{weekday:"narrow"}).format(new Date(2023,0,1+i))}catch(e){return"SMTWTFS"[i]}});
   let h=wk.map(w=>`<span class="w">${esc(w)}</span>`).join("")+"<span></span>".repeat(first);for(let i=1;i<=n;i++)h+=`<span class="${i===d.getDate()?"on":""}">${i}</span>`;return h}
-function calLink(d){const s=(d.date||"").replace(/-/g,"")+"T"+(d.time||"12:00").replace(":","")+"00";
+function calLink(d){const s=String(d.date||"").replace(/\D/g,"").slice(0,8)+"T"+((String(d.time||"12:00").replace(/\D/g,"")||"1200").padStart(4,"0").slice(0,4))+"00";
   return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent((d.a||"")+(d.b?" & "+d.b:""))+"&dates="+s+"/"+s+"&location="+encodeURIComponent((d.venue||"")+", "+(d.address||""))}
 
 const BODY_CSS=`

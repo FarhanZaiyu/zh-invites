@@ -96,3 +96,28 @@ create policy inv_media_ins on storage.objects for insert to authenticated with 
 create policy inv_media_del on storage.objects for delete to authenticated using (bucket_id='inv-media' and (storage.foldername(name))[1] = auth.uid()::text);
 create policy inv_slip_ins on storage.objects for insert to authenticated with check (bucket_id='inv-slips' and (storage.foldername(name))[1] = auth.uid()::text);
 create policy inv_slip_sel on storage.objects for select to authenticated using (bucket_id='inv-slips' and ((storage.foldername(name))[1] = auth.uid()::text or inv_is_admin()));
+
+-- 2026-12-24 security: prices of customer-made bank orders are set by the server (trigger inv_order_guard_t),
+-- and inv_get leaves out address, map link and photos until the invite is paid.
+create or replace function public.inv_order_guard() returns trigger language plpgsql security definer set search_path to 'public' as $$
+begin
+  if auth.uid() is null or coalesce(inv_is_admin(), false) then return new; end if;
+  if not exists (select 1 from inv_invites i where i.id = new.invite_id and i.owner = auth.uid()) then
+    raise exception 'This invitation belongs to another account';
+  end if;
+  if new.slip_path is not null and split_part(new.slip_path, '/', 1) <> auth.uid()::text then
+    raise exception 'Invalid slip';
+  end if;
+  new.owner := auth.uid(); new.method := 'bank'; new.currency := 'LKR';
+  new.amount := case new.plan when 'premium' then 699 else 299 end;
+  new.status := 'pending'; new.paypal_order := null; new.created_at := now();
+  return new;
+end $$;
+revoke all on function public.inv_order_guard() from public, anon, authenticated;
+drop trigger if exists inv_order_guard_t on public.inv_orders;
+create trigger inv_order_guard_t before insert on public.inv_orders for each row execute function public.inv_order_guard();
+create or replace function public.inv_get(p_id text) returns jsonb language sql security definer set search_path to 'public' as $$
+  update inv_invites set views = views + 1 where id = p_id
+  returning jsonb_build_object('id', id,
+    'data', case when status = 'paid' then data else data - 'address' - 'map' - 'photos' end,
+    'paid', status = 'paid', 'plan', plan) $$;
