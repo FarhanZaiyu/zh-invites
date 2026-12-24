@@ -6,7 +6,7 @@ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelecto
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const money=(v,c)=>(c==="USD"?"$":"LKR ")+Number(v||0).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
-const PROD={invites:"ZH Invites",surprise:"ZH SURPRISE",museum:"ZH 3D Love Museum"};
+const PROD={invites:"ZH Invites",surprise:"ZH SURPRISE",museum:"ZH 3D Love Museum",books:"ZH Books"};
 const pname=x=>(PROD[x.product]||x.product)+(x.plan==="premium"?" Premium":"");
 const day=d=>new Date(d).toLocaleDateString("en-GB",{day:"numeric",month:"short"});
 const when=d=>new Date(d).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit",hour12:true});
