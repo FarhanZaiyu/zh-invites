@@ -125,6 +125,7 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
         super.onCreate(savedInstanceState)
+        com.zhcreative.update.ZhUpdate.start(this, BuildConfig.UPDATE_KEY)
         WindowCompat.setDecorFitsSystemWindows(window, false)
         setContentView(R.layout.activity_main)
         Push.init(this)

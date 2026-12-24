@@ -12,74 +12,39 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: android
+    env:
+      KEY: ${{ secrets.ZHINV_KEY }}
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
-
-      - name: Prepare Android SDK
-        run: |
-          SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
-          yes | "$SDKM" --licenses > /dev/null || true
-          "$SDKM" "platforms;android-36" "build-tools;36.0.0" "platform-tools" > /dev/null
-
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.14.3'
 
-      - name: Restore release signing key (optional)
-        env:
-          ZHINV_KEYSTORE_BASE64: ${{ secrets.ZHINV_KEYSTORE_BASE64 }}
+      - name: Build
+        working-directory: android
         run: |
-          if [ -n "$ZHINV_KEYSTORE_BASE64" ]; then
-            echo "$ZHINV_KEYSTORE_BASE64" | base64 -d > zh-invites-release.jks
-          else
-            echo "::warning::No release key yet - APKs are signed with a debug key (fine for testing, not for Google Play)."
-          fi
-
-      - name: Build APKs and AABs (customer + admin)
-        env:
-          ZHINV_KEYSTORE_FILE: zh-invites-release.jks
-          ZHINV_KEYSTORE_PASSWORD: ${{ secrets.ZHINV_KEYSTORE_PASSWORD }}
-          ZHINV_KEY_ALIAS: ${{ secrets.ZHINV_KEY_ALIAS }}
-          ZHINV_KEY_PASSWORD: ${{ secrets.ZHINV_KEY_PASSWORD }}
-        run: gradle --no-daemon assembleRelease bundleRelease
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: ZH-Invites-app-apk
-          path: android/app/build/outputs/apk/customer/release/*.apk
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: ZH-Invites-Admin-apk
-          path: android/app/build/outputs/apk/admin/release/*.apk
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: ZH-Invites-aab
-          path: android/app/build/outputs/bundle/*Release/*.aab
-
-      - name: Collect files with fixed names
-        run: |
+          if [ -z "$KEY" ]; then echo "::warning::Add the secret ZHINV_KEY, then run this again. This run only checks that the app builds."; gradle --no-daemon assembleRelease; exit 0; fi
+          V="$(printf '%s' "$KEY" | tr -d ' \r\n')"
+          export ZHINV_KEYSTORE_PASSWORD="${V%%:*}" ZHINV_KEY_PASSWORD="${V%%:*}" ZHINV_KEY_ALIAS=zhinvites ZHINV_KEYSTORE_FILE=zh-invites-release.jks
+          echo "::add-mask::$ZHINV_KEYSTORE_PASSWORD"
+          printf '%s' "${V#*:}" | base64 -d > zh-invites-release.jks
+          gradle --no-daemon assembleRelease
+          rm -f zh-invites-release.jks
           mkdir -p ../dist
           cp app/build/outputs/apk/customer/release/*.apk ../dist/ZH-Invites.apk
           cp app/build/outputs/apk/admin/release/*.apk ../dist/ZH-Invites-Admin.apk
+          SIGNER="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/apksigner"
+          for f in ../dist/*.apk; do "$SIGNER" verify --print-certs "$f" | grep -q 944d121af56db7f8529e06c3e4a3c479b616b6e6e07914688330cc6c4ad98545 || { echo "::error::Wrong signing key"; exit 1; }; done
 
-      - name: Publish download links (latest release)
-        uses: softprops/action-gh-release@v2
+      - uses: softprops/action-gh-release@v2
+        if: env.KEY != ''
         with:
           tag_name: app-latest
           name: ZH Invites Android app
-          body: |
-            Customer app: ZH-Invites.apk
-            Admin app: ZH-Invites-Admin.apk
           make_latest: true
           files: |
             dist/ZH-Invites.apk

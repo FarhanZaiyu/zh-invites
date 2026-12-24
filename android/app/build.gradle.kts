@@ -24,8 +24,8 @@ android {
         applicationId = "com.zhinvites.app"
         minSdk = 26          // Android 8.0
         targetSdk = 36       // Latest Google Play target level
-        versionCode = 3
-        versionName = "1.1.0"
+        versionCode = 4
+        versionName = "1.2.0"
     }
 
     // Two apps from one project: the customer app and the private admin app.
@@ -33,6 +33,7 @@ android {
     productFlavors {
         create("customer") {
             dimension = "app"
+            buildConfigField("String", "UPDATE_KEY", "\"\"")
             applicationId = "com.zhinvites.app"
             buildConfigField("String", "START_URL", "\"https://zh-invites.zhsurprise.workers.dev/\"")
             buildConfigField("String", "AUTH_SCHEME", "\"zhinvites\"")
@@ -40,6 +41,7 @@ android {
         }
         create("admin") {
             dimension = "app"
+            buildConfigField("String", "UPDATE_KEY", "\"\"")
             applicationId = "com.zhinvites.admin"
             buildConfigField("String", "START_URL", "\"https://zh-invites-admin.zhsurprise.workers.dev/\"")
             buildConfigField("String", "AUTH_SCHEME", "\"zhinvitesadmin\"")
