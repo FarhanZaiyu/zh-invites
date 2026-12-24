@@ -175,6 +175,7 @@ label.f textarea{min-height:110px;resize:vertical}
 <div id="payArea">
 <div class="plans" id="plans"></div>
 <div class="pay" id="payTabs"><button data-m="bank" aria-pressed="true">Bank transfer (LKR)</button><button data-m="paypal" aria-pressed="false">PayPal / Card</button></div>
+<label class="agree" id="agreeL"><input type="checkbox" id="agree"><span>This is a digital product and I have checked my preview. No refund after my invitation is unlocked. <a href="https://zh-terms.zhsurprise.workers.dev/invites" target="_blank" rel="noopener">Terms</a></span></label>
 <div class="box" id="payBank">
 <p style="margin:0">Transfer <b id="amtL"></b> to this account, then upload the slip.</p>
 <dl class="bank" id="bankD"></dl>
@@ -256,6 +257,8 @@ input[type=date],input[type=time]{color-scheme:dark}
 .ph div{background:var(--card)}
 @media(min-width:1000px){main{max-width:1180px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:40px;align-items:start}.side{display:block!important;position:sticky;top:130px}}
 .side{display:none}
+.agree{display:flex;gap:12px;align-items:flex-start;margin:14px 0;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:15px;line-height:1.5;cursor:pointer}
+.agree input{width:24px;height:24px;flex:none;margin:0;accent-color:var(--gold)}.agree a{color:var(--gold)}.agree.need{border-color:var(--err);box-shadow:0 0 0 2px var(--err)}
 .mini{width:300px;aspect-ratio:9/18.5;border-radius:40px;padding:10px;margin:0 auto;background:linear-gradient(145deg,#3a2a40,#0d0710);box-shadow:0 0 0 1.5px #6b5470,0 40px 80px -20px rgba(0,0,0,.8),0 0 100px -30px rgba(226,192,122,.4);transform:perspective(1200px) rotateY(-8deg);transition:transform .6s}
 .mini:hover{transform:none}
 .mini iframe{width:100%;height:100%;border:0;border-radius:31px;background:#111}
@@ -396,6 +399,10 @@ function openPv(skip){pvSkip=!!skip;$("pv").classList.add("on");pvReady=false;$(
 $("pvBtn").onclick=()=>openPv();$("pvX").onclick=()=>{$("pv").classList.remove("on");$("pvF").src="about:blank"};$("pvR").onclick=()=>openPv();
 
 /* ---------- publish ---------- */
+/* Terms tick before paying; the accept time is kept on zh-terms as proof of the order. */
+function agreed(m){const c=$("agree"),l=$("agreeL");if(!c.checked){l.classList.add("need");l.scrollIntoView({block:"center",behavior:"smooth"});toast("Please tick the no-refund box first.");return false}
+  try{fetch("https://zh-terms.zhsurprise.workers.dev/accept",{method:"POST",keepalive:true,body:JSON.stringify({product:"invites",ref:inv.id,method:m})}).catch(()=>{})}catch(e){}return true}
+$("agree").onchange=()=>$("agreeL").classList.remove("need");
 const money=(v,c)=>c==="LKR"?"LKR "+v.toLocaleString("en"):"$"+v;
 function renderPublish(){
   const paid=inv&&inv.status==="paid",pend=inv&&inv.status==="pending";
@@ -411,7 +418,7 @@ function renderPublish(){
   if(paid)renderShare()}
 $("payTabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{method=b.dataset.m;$("payTabs").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));$("payBank").hidden=method!=="bank";$("payPal").hidden=method!=="paypal"});
 $("slipF").onchange=()=>{slip=$("slipF").files[0]||null;$("slipN").textContent=slip?slip.name:"";$("sendSlip").disabled=!slip};
-$("sendSlip").onclick=async()=>{if(!inv||!slip)return;const b=$("sendSlip");b.disabled=true;b.textContent="Sending…";
+$("sendSlip").onclick=async()=>{if(!inv||!slip||!agreed("bank"))return;const b=$("sendSlip");b.disabled=true;b.textContent="Sending…";
   try{const ext=(slip.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"");const path=user.id+"/"+inv.id+"-"+Date.now()+"."+ext;
    const up=await sb.storage.from("inv-slips").upload(path,slip);if(up.error)throw up.error;
    const o=await sb.from("inv_orders").insert({invite_id:inv.id,plan,method:"bank",amount:C.price[plan].lkr,currency:"LKR",slip_path:path,contact:$("contact").value.trim()});if(o.error)throw o.error;
@@ -419,7 +426,7 @@ $("sendSlip").onclick=async()=>{if(!inv||!slip)return;const b=$("sendSlip");b.di
    toast("Slip sent. We'll unlock your invite soon.");renderPublish();
    window.open("https://wa.me/"+C.whatsapp+"?text="+encodeURIComponent("Hi ZH Invites, I sent a payment slip for invite "+inv.id+" ("+plan+")."),"_blank")
   }catch(e){toast("Couldn't send the slip. Check your connection and try again.");b.disabled=false}b.textContent="Send for approval"};
-async function payPal(){const b=$("ppGo");b.disabled=true;b.textContent="Opening PayPal…";
+async function payPal(){if(!inv||!agreed("paypal"))return;const b=$("ppGo");b.disabled=true;b.textContent="Opening PayPal…";
   try{const {data:r,error}=await sb.functions.invoke("inv-paypal",{body:{action:"create",invite:inv.id,plan,return_url:C.site+"/create.html"}});
    if(error||!r||!r.approve_url)throw new Error((r&&r.error)||"PayPal");
    try{localStorage.setItem("zhinv-pp",JSON.stringify({invite:inv.id,order:r.id}))}catch(e){}
