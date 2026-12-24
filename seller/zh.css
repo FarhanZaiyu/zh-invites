@@ -96,6 +96,9 @@ nav em{position:absolute;top:4px;right:22%;min-width:18px;height:18px;border-rad
 .wline{height:2px;width:120px;margin:16px auto 12px;background:linear-gradient(90deg,transparent,#ffb547,transparent);animation:wx .9s 2.9s ease-out both}
 .wfrom{font-size:15px;color:#c8c6c6;animation-delay:3s}.wsig{font:600 21px/1.4 Cinzel,serif;color:#ffd798;animation-delay:3.2s}
 .wtxt .btn{margin-top:18px;box-shadow:0 0 22px rgba(255,181,71,.35);animation-delay:3.5s}
+.wel.first{background:radial-gradient(120% 70% at 50% 100%,#24407a,#0b1530 55%,#050a18);padding:12px}.first .fw{position:absolute;inset:0;width:100%;height:100%}
+.first .wcard{background:none;box-shadow:none;border-radius:0;overflow:visible}.first .wsky{overflow:visible;-webkit-mask:none;mask:none}.first .wtxt{text-shadow:0 1px 10px #050a18,0 0 3px #050a18}
+.first .bar{z-index:2}.wel.wait{flex-direction:column;gap:34px}
 @keyframes wf{from{opacity:0}}@keyframes wbt{from{transform:translateY(-100%)}}@keyframes wbd{from{transform:translateY(100%)}}
 @keyframes wc{from{opacity:0;transform:translateY(70px) rotateX(24deg) scale(.86)}}
 @keyframes wr{from{opacity:0;transform:translateX(-50%) rotate(var(--a))}40%{opacity:1}to{opacity:.55;transform:translateX(-50%) rotate(var(--b))}}
