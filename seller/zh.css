@@ -76,3 +76,5 @@ nav em{position:absolute;top:4px;right:22%;min-width:18px;height:18px;border-rad
 .rules{padding-left:20px;margin:12px 0}.rules li{margin:8px 0}
 .load{width:46px;height:46px;border-radius:23px;border:3px solid var(--line);border-top-color:var(--a);animation:sp .9s linear infinite;margin:38dvh auto 0}
 @media(prefers-reduced-motion:reduce){*,*::before{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+.doc article h2{font-weight:600;margin:26px 0 8px}.doc article p{margin:8px 0;line-height:1.6}.doc article ul{padding-left:20px;margin:8px 0;line-height:1.6}.doc article li{margin:6px 0}
+.set{display:flex;width:100%;min-height:58px;align-items:center;gap:14px;text-align:left}.set>span{flex:1}.set>span.m{flex:none}.set .ic{flex:none;color:var(--at);display:flex}.set small{display:block;font-size:14px;color:var(--m)}
