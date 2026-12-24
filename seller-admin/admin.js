@@ -1,5 +1,7 @@
 "use strict";
 const app=$("#app"),EMAIL="owner@admin.zhsurprise.workers.dev";
+/* every seller name is shown with Mr. */
+async function home(){const d=await rpc("sa_home");d.sellers.forEach(x=>x.name=mr(x.name));for(const k of ["orders","commissions","payouts"])d[k].forEach(x=>{if(x.seller)x.seller=mr(x.seller)});return d}
 let EM={},D=null,tab="home",view=null,busy=false,setup=false,seg={orders:"todo",sellers:"all"};
 const HEADER=()=>`<div class="head" style="width:100%"><span class="brand">ZH Admin</span>${SW()}</div>`;
 /* ---- first password + sign in ---- */
@@ -16,7 +18,7 @@ try{if(setup)await auth({action:"admin_setup",code:$("#c").value,password:p});co
 ring(100,true);$("#hd").innerHTML=`<div class="anim"><h1 class="b">You're in</h1><p class="m">Opened securely</p></div>`;await wait(900);busy=false;load(true)}
 catch(x){busy=false;$("#go2").disabled=false;$("#go2").textContent=setup?"Create password":"Sign in";say(x.message==="wrong"?"Password is wrong":ERR[x.message]||ERR.failed)}}
 async function load(show){const {data:{session}}=await sb.auth.getSession();if(!session){D=null;try{setup=(await auth({action:"admin_state"})).setup}catch(e){setup=false}gate();return}
-try{const d=await rpc("sa_home");EM=await rpc("sa_emails").catch(()=>EM);const same=JSON.stringify(d)===JSON.stringify(D);D=d;setPoll(d.poll);if(show||!same)render()}
+try{const d=await home();EM=await rpc("sa_emails").catch(()=>EM);const same=JSON.stringify(d)===JSON.stringify(D);D=d;setPoll(d.poll);if(show||!same)render()}
 catch(e){if(/admin only/i.test(e.message)){await sb.auth.signOut();return load()}if(!D)app.innerHTML=`<div class="wrap" style="padding-top:34vh;text-align:center"><p>${ERR.failed}</p><button class="btn cream" data-a="reload" style="margin-top:18px">Try again</button></div>`;else if(show)toast(ERR.failed)}}
 /* ---- pages ---- */
 const give=()=>D.commissions.filter(c=>c.state==="to_give"),asks=()=>D.payouts.filter(p=>p.status==="requested"),news=()=>D.sellers.filter(s=>s.status==="pending");
@@ -58,7 +60,7 @@ return back("Payouts")+`<p class="m">Send to ${esc(p.seller)}</p><div class="b" 
 async function showSlip(o){const el=$("#slip");if(!el||!o.slip_path)return;const {data}=await sb.storage.from(o.product==="invites"?"inv-slips":"zh-surprise-media").createSignedUrl(o.slip_path,600);if(!$("#slip"))return;if(!data){$("#slip").textContent="Couldn't open the slip";return}
 $("#slip").innerHTML=/\.pdf$/i.test(o.slip_path)?`<a class="sm" href="${esc(data.signedUrl)}" target="_blank" rel="noopener">Open PDF slip</a>`:`<a href="${esc(data.signedUrl)}" target="_blank" rel="noopener"><img class="slip" alt="Payment slip" src="${esc(data.signedUrl)}"></a>`}
 function ask(h,p,btn,a,v,o={}){sheet(`<h2 class="b">${h}</h2><p class="m" style="margin:8px 0 16px">${p}</p><div class="stack">${o.note?field("nt",o.note,{max:200}):""}<button class="btn ${o.bad?"":"cream"}" data-a="${a}" data-v="${esc(v)}">${o.bad?`<span class="bad">${btn}</span>`:btn}</button><button class="btn" data-a="close">Go back</button></div>`)}
-async function act(b,n,a,msg,after){if(b)b.disabled=true;try{const r=await rpc(n,a);closeSheet();if(msg)toast(msg);D=await rpc("sa_home");if(after)after(r);render();return r}catch(e){closeSheet();toast(e.message);if(b)b.disabled=false;load(true)}}
+async function act(b,n,a,msg,after){if(b)b.disabled=true;try{const r=await rpc(n,a);closeSheet();if(msg)toast(msg);D=await home();if(after)after(r);render();return r}catch(e){closeSheet();toast(e.message);if(b)b.disabled=false;load(true)}}
 const sel=id=>D.sellers.find(s=>s.id===id);
 const A={
 settings(){view={k:"settings"};history.pushState({v:1},"");render();scrollTo(0,0)},notif(){try{native().notifySettings()}catch(e){}},
