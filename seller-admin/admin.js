@@ -1,7 +1,7 @@
 "use strict";
 const app=$("#app"),EMAIL="owner@admin.zhsurprise.workers.dev";
 /* every seller name is shown with Mr. */
-async function home(){const d=await rpc("sa_home");d.sellers.forEach(x=>x.name=mr(x.name));for(const k of ["orders","commissions","payouts"])d[k].forEach(x=>{if(x.seller)x.seller=mr(x.seller)});return d}
+async function home(){const [d,T]=await Promise.all([rpc("sa_home"),rpc("sa_titles").catch(()=>({}))]),C={};d.sellers.forEach(x=>{C[x.code]=T[x.id];x.name=mr(x.name,0,T[x.id])});for(const k of ["orders","commissions","payouts"])d[k].forEach(x=>{if(x.seller)x.seller=mr(x.seller,0,C[x.code])});return d}
 let EM={},D=null,tab="home",view=null,busy=false,setup=false,seg={orders:"todo",sellers:"all"};
 const HEADER=()=>`<div class="head" style="width:100%"><span class="brand">ZH Admin</span>${SW()}</div>`;
 /* ---- first password + sign in ---- */

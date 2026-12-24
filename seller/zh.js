@@ -37,4 +37,4 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const setRow=(ic,label,sub,a,right="",tag="button",attr="")=>`<${tag} class="set" ${a?`data-a="${a}"`:""} ${attr}><span class="ic">${svg(ic)}</span><span>${label}${sub?`<small>${sub}</small>`:""}</span>${right||(tag==="div"?"":`<i style="color:var(--m);display:flex">${svg(I.next,20)}</i>`)}</${tag}>`;
 const setCard=(h,rows)=>`<h2 class="b" style="font-size:18px;margin:26px 0 10px">${h}</h2><div class="card list" style="padding:2px 16px">${rows.join("")}</div>`;
 
-const mr=(n,ta)=>{n=String(n||"").trim();return !n||/^(mr|mrs|ms|miss|dr|திரு)\b\.?/i.test(n)||n.startsWith("திரு")?n:(ta?"திரு. ":"Mr. ")+n};
+const mr=(n,ta,tt)=>{n=String(n||"").trim();return !n||/^(mr|mrs|ms|miss|dr|திரு)\b\.?/i.test(n)||n.startsWith("திரு")?n:(tt==="Ms"?"Ms. ":ta?"திரு. ":"Mr. ")+n};
