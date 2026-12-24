@@ -1,12 +1,21 @@
 "use strict";
-/* Cinematic welcome, once each time the app is opened. Tap anywhere to skip. */
-function welcomeSeller(name,L){
- try{if(sessionStorage.getItem("zh-wel"))return;sessionStorage.setItem("zh-wel","1")}catch(e){}
+/* Cinematic welcome. Tap anywhere to skip.
+   "Welcome" comes once in a seller's life: the first opening after joining (the server remembers it, seller_welcome).
+   "Welcome back" comes after a log out and log in, on a new phone, or after AWAY days without opening the app. Otherwise nothing. */
+const AWAY=7*864e5;let welBusy=false;
+async function welcomeCheck(name,L){
+ if(welBusy)return;let last=0;try{last=+localStorage.getItem("zh-last")||0}catch(e){return}
+ const now=Date.now(),mark=()=>{try{localStorage.setItem("zh-last",now)}catch(e){}};
+ if(last&&now-last<AWAY)return mark();
+ welBusy=true;try{const k=await rpc("seller_welcome");mark();if(!$(".wel"))welcomeSeller(name,L,k==="back")}catch(e){}finally{welBusy=false}
+}
+function welcomeSeller(name,L,back){
  const h=new Date().getHours(),en=L!=="ta",part=h<12?0:h<16?1:2;
  const hi=(en?["Good morning","Good afternoon","Good evening"]:["காலை வணக்கம்","மதிய வணக்கம்","மாலை வணக்கம்"])[part];
  const x=en?{w:"WELCOME",m:"Wishing you many sales and great success today.",f:"This wish is from the Chairman",b:"Start selling"}:{w:"நல்வரவு",m:"இன்று நிறைய விற்பனையும் பெரிய வெற்றியும் கிடைக்க வாழ்த்துகள்.",f:"இந்த வாழ்த்து Chairman-இடமிருந்து",b:"விற்கத் தொடங்கு"};
- const o=document.createElement("div");o.className="wel";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-label",x.w+" "+name);
- const word=en?[...x.w].map((c,i)=>`<i style="--i:${i}">${c}</i>`).join(""):`<i style="--i:2">${x.w}</i>`;
+ if(back)Object.assign(x,en?{w:"WELCOME BACK",m:"Good to see you again. Wishing you many sales today."}:{w:"மீண்டும் வருக",m:"உங்களை மீண்டும் பார்ப்பதில் மகிழ்ச்சி. இன்று நிறைய விற்பனை கிடைக்க வாழ்த்துகள்."});
+ const o=document.createElement("div");o.className="wel"+(back?" again":"");o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-label",x.w+" "+name);
+ const word=en?[...x.w].map((c,i)=>`<i style="--i:${back?i*.6:i}">${c===" "?"&nbsp;":c}</i>`).join(""):`<i style="--i:2">${x.w}</i>`;
  o.innerHTML=`<b class="bar t"></b><b class="bar d"></b><div class="wcard"><div class="wsky"><span class="ray r1"></span><span class="ray r2"></span><span class="ray r3"></span><canvas></canvas>
 <svg class="arch" viewBox="0 0 300 250" aria-hidden="true"><path class="g" d="M45 250V135a105 105 0 0 1 210 0V250" pathLength="100"/><path d="M45 250V135a105 105 0 0 1 210 0V250" pathLength="100"/></svg>
 <span class="flash"></span><span class="wlogo"><img src="logo.webp" alt="ZH logo"><u></u></span></div>
