@@ -6,8 +6,8 @@ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelecto
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const money=(v,c)=>(c==="USD"?"$":"LKR ")+Number(v||0).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
-const PROD={invites:"ZH Invites",surprise:"ZH SURPRISE",museum:"ZH 3D Love Museum",books:"ZH Books"};
-const pname=x=>(PROD[x.product]||x.product)+(x.plan==="premium"?" Premium":"");
+const PROD={invites:"ZH Invites",surprise:"ZH SURPRISE",museum:"ZH 3D Love Museum",books:"ZH Books",bill:"ZH Bill Pro"};
+const pname=x=>(PROD[x.product]||x.product)+(x.plan==="premium"?" Premium":x.product==="bill"&&x.plan?" · 1 "+x.plan:"");
 const day=d=>new Date(d).toLocaleDateString("en-GB",{day:"numeric",month:"short"});
 const when=d=>new Date(d).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit",hour12:true});
 const svg=(p,s=24,w=1.8,c="")=>`<svg aria-hidden="true" class="${c}" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
