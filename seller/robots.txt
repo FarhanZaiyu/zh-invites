@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://zh-seller.zhsurprise.workers.dev/sitemap.xml
