@@ -212,11 +212,13 @@ label.f textarea{min-height:110px;resize:vertical}
 <p class="hint" id="ppNote"></p>
 </div>
 </div>
+<div class="box" id="rmBox" hidden></div>
 <div id="shareArea" hidden>
 <div class="box"><h3 style="font-size:24px">Your invitation link</h3>
 <div class="link"><input id="lnk" readonly><button class="btn" id="cpy">Copy</button></div>
 <div id="qr"></div>
 <div class="share"><a class="btn g w" id="wa" target="_blank" rel="noopener">Share on WhatsApp</a><a class="btn o w" id="open" target="_blank" rel="noopener">Open invitation</a></div></div>
+<div class="box" id="rvBox"></div>
 <div class="box"><h3 style="font-size:24px">Guest replies</h3><div class="tot" id="tot"></div><ul class="rl" id="rl"></ul></div>
 </div>
 </section>
@@ -323,6 +325,7 @@ main{perspective:1400px}
 <script src="i18n.js"></script>
 <script src="templates.js"></script>
 <script src="engine.js"></script>
+<script src="more.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id),C=ZH_CFG;
@@ -456,6 +459,7 @@ function renderPublish(){
   const B=C.bank;$("bankD").innerHTML=[["Bank",B.name],["Name",B.holder],["Account",B.account],["Branch",B.branch]].filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join("")||`<dt>Bank</dt><dd>Email us at ${C.email} for account details</dd>`;
   $("ppBtns").innerHTML=`<button class="btn w" id="ppGo" style="background:#ffc439;color:#111">${ppLabel()}</button>`;$("ppGo").onclick=payPal;
   $("ppNote").textContent="On the PayPal page, choose \"Pay with Debit or Credit Card\" if you don't have a PayPal account.";
+  const mk=paid+":"+(inv&&inv.id);$("rmBox").hidden=!inv||paid||pend;if(inv&&window.ZHMore&&renderPublish.mk!==mk){renderPublish.mk=mk;const o={sb,product:"invites",ref:inv.id,lang:(navigator.language||"").slice(0,2)};paid?ZHMore.review($("rvBox"),o):pend||ZHMore.remind($("rmBox"),o)}
   if(paid)renderShare()}
 $("payTabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{method=b.dataset.m;$("payTabs").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));$("payBank").hidden=method!=="bank";$("payPal").hidden=method!=="paypal"});
 $("slipF").onchange=()=>{slip=$("slipF").files[0]||null;$("slipN").textContent=slip?slip.name:"";$("sendSlip").disabled=!slip};
