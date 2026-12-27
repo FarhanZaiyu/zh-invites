@@ -69,6 +69,26 @@ main{max-width:720px;margin:0 auto;padding:18px 14px 120px}
 <button class="btn w" id="newBtn" style="margin-top:14px">Create a new invitation</button>
 </section>
 
+<style>
+.qk{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 16px}
+.qk .occ{flex-wrap:wrap;overflow:visible;padding:0 0 14px}
+#qErr{color:var(--err);min-height:24px;margin:10px 0 0;text-align:center}
+.qown{display:block;margin:10px auto 0;min-height:44px;background:none;border:0;color:var(--mute);text-decoration:underline;font-size:15px;cursor:pointer}
+body.quick .tabs,body.quick .prog-bar,body.quick .bot,body.quick #pvBtn,body.quick .side{display:none!important}
+</style>
+<section class="pane" id="p-quick">
+<h2>Your invitation in 1 minute</h2><p class="lead">Fill this in and see it open. It is free to look. You pay only when you send it.</p>
+<form class="qk" id="qf" autocomplete="off" novalidate>
+<p style="margin:0 0 8px;font-weight:500">What is it for?</p><div class="occ" id="qOcc"></div>
+<div class="two"><label class="f" id="qLa">Name<input name="a" maxlength="60"></label><label class="f" id="qLb">Partner's name<input name="b" maxlength="60"></label></div>
+<div class="two"><label class="f">Date<input type="date" name="date"></label><label class="f">Time<input type="time" name="time" value="18:00"></label></div>
+<label class="f">Place<input name="venue" maxlength="120" placeholder="Hall name and town"></label>
+<label class="f">Language<select name="lang" id="qLang"></select></label>
+<button class="btn w">Show my invitation</button><p id="qErr" role="alert"></p>
+</form>
+<button class="qown" id="qOwn" type="button">I want to choose everything myself</button>
+</section>
+
 <section class="pane on" id="p-design">
 <h2>Choose a design</h2><p class="lead">Pick the occasion, then a design. You can switch later without losing your text.</p>
 <div class="occ" id="occ"></div>
@@ -207,7 +227,7 @@ label.f textarea{min-height:110px;resize:vertical}
 .pv{position:fixed;inset:0;z-index:40;background:#000;display:none}
 .pv.on{display:block}
 .pv iframe{width:100%;height:100%;border:0;background:#111}
-.pv .x{position:fixed;top:max(10px,env(safe-area-inset-top));inset-inline-start:10px;z-index:41;min-height:40px;padding:0 16px;border-radius:20px;border:0;background:rgba(255,255,255,.92);cursor:pointer;font-weight:500}
+.pv .x{position:fixed;top:max(10px,env(safe-area-inset-top));inset-inline-start:10px;z-index:41;min-height:40px;padding:0 16px;border-radius:20px;border:0;background:rgba(255,255,255,.96);color:#2a1630;cursor:pointer;font-weight:600}
 .pv .rp{inset-inline-start:auto;inset-inline-end:10px;top:auto;bottom:max(16px,env(safe-area-inset-bottom))}
 .bot{position:fixed;bottom:0;left:0;right:0;z-index:15;background:#fff;border-top:1px solid var(--line);padding:10px 14px max(10px,env(safe-area-inset-bottom));display:flex;gap:10px}
 .bot .btn{flex:1}
@@ -323,10 +343,25 @@ const order=["design","details","more","publish"];let cur="design";
 function show(p){const dir=order.indexOf(p)<order.indexOf(cur);cur=p;document.querySelectorAll(".pane").forEach(x=>{x.classList.remove("on","back");if(x.id==="p-"+p){void x.offsetWidth;x.classList.add("on");x.classList.toggle("back",dir)}});
   document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.p===p));
   const i=order.indexOf(p);$("bot").hidden=p==="mine";$("back").disabled=i<=0;$("next").textContent=p==="publish"?"Preview":"Next";
-  scrollTo(0,0);$("pbar").style.width=(p==="mine"?0:(order.indexOf(p)+1)*25)+"%";if(p==="publish")renderPublish();if(p==="mine")renderMine()}
+  if(p==="publish")step("pay");scrollTo(0,0);$("pbar").style.width=(p==="mine"?0:(order.indexOf(p)+1)*25)+"%";if(p==="publish")renderPublish();if(p==="mine")renderMine()}
 document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>show(b.dataset.p));
 $("back").onclick=()=>{const i=order.indexOf(cur);if(i>0)show(order[i-1])};
 $("next").onclick=()=>{const i=order.indexOf(cur);if(cur==="publish"){openPv();return}show(order[i+1])};
+
+/* ---------- 1-minute start: a finished invitation first, the details later ---------- */
+const step=s=>(window.zhQ=window.zhQ||[]).push(s);let qo="nikah",fromQ=false;
+function quick(o){qo=ZH_OCC[o]?o:"nikah";document.body.classList.add("quick");document.querySelectorAll(".pane").forEach(x=>x.classList.toggle("on",x.id==="p-quick"));
+  const f=$("qf"),paint=()=>{$("qOcc").innerHTML=Object.entries(ZH_OCC).map(([k,v])=>`<button type="button" data-o="${k}" aria-pressed="${k===qo}">${v.icon} ${esc(v.label)}</button>`).join("");$("qOcc").querySelectorAll("button").forEach(b=>b.onclick=()=>{qo=b.dataset.o;paint()});
+    const pair=ZH_OCC[qo].pair;$("qLb").hidden=!pair;$("qLa").firstChild.textContent=pair?"Name":"Name or title";$("qLa").parentNode.style.gridTemplateColumns=pair?"":"1fr"};paint();
+  $("qLang").innerHTML=$("lang").innerHTML;const nl=(navigator.language||"en").slice(0,2);if(ZH_LANGS[nl])$("qLang").value=nl;
+  const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());f.date.min=d.toISOString().slice(0,10);
+  f.oninput=()=>$("qErr").textContent="";
+  f.onsubmit=e=>{e.preventDefault();const pair=ZH_OCC[qo].pair,v=k=>f[k].value.trim(),no=(m,k)=>{$("qErr").textContent=m;f[k].focus()};
+    if(!v("a"))return no("Write the name first","a");if(pair&&!v("b"))return no("Write the partner's name","b");if(!v("date"))return no("Choose the date","date");
+    data=ZHSample(ZH_TPL.find(t=>t.occ===qo).id);Object.assign(data,{a:v("a"),b:pair?v("b"):data.b,date:v("date"),time:v("time")||data.time,lang:f.lang.value,sample:false,map:"",rsvpBy:""});if(qo==="birthday")data.request="is celebrating a birthday";if(v("venue")){data.venue=v("venue");data.address=""}
+    inv=null;fromQ=true;leave();show("details");save();openPv()};
+  $("qOwn").onclick=()=>{leave();show("design")}}
+function leave(){document.body.classList.remove("quick");occ=ZH_TPL.find(t=>t.id===data.tpl).occ;renderOcc();renderTg();fillForm();step("start")}
 
 /* ---------- design ---------- */
 function renderOcc(){$("occ").innerHTML=Object.entries(ZH_OCC).map(([k,o])=>`<button data-o="${k}" aria-pressed="${k===occ}">${o.icon} ${esc(o.label)}</button>`).join("");
@@ -398,7 +433,7 @@ addEventListener("message",e=>{if(e.origin!==location.origin||!e.data||e.data.ty
   if(e.source===$("miniF").contentWindow){e.source.postMessage({type:"zh-preview",data,paid:inv&&inv.status==="paid",skipOpen:true},location.origin);return}
   pvReady=true;sendPv()});
 function openPv(skip){pvSkip=!!skip;$("pv").classList.add("on");pvReady=false;$("pvF").src="i.html?preview=1&t="+Date.now()}
-$("pvBtn").onclick=()=>openPv();$("pvX").onclick=()=>{$("pv").classList.remove("on");$("pvF").src="about:blank"};$("pvR").onclick=()=>openPv();
+$("pvBtn").onclick=()=>openPv();$("pvX").onclick=()=>{$("pv").classList.remove("on");$("pvF").src="about:blank";if(fromQ){fromQ=false;toast("Your invitation is ready. Change anything, then press Publish.")}};$("pvR").onclick=()=>openPv();
 
 /* ---------- publish ---------- */
 /* Terms tick before paying; the accept time is kept on zh-terms as proof of the order. */
@@ -467,7 +502,7 @@ async function renderMine(){$("mineList").innerHTML="<p>Loading…</p>";if(!(awa
   const {data:l}=await sb.from("inv_invites").select("id,data,status,views,created_at").order("updated_at",{ascending:false});
   $("mineList").innerHTML=(l||[]).map(r=>{const t=ZH_TPL.find(x=>x.id===r.data.tpl)||ZH_TPL[0];return `<div class="box" style="display:flex;gap:12px;align-items:center"><div style="width:56px;height:76px;border-radius:8px;flex:none;background:linear-gradient(160deg,${t.c.env2},${t.c.env})"></div><div style="flex:1"><b>${esc((r.data.a||"")+(r.data.b?" & "+r.data.b:""))}</b><br><small>${esc(t.name)} · ${r.status==="paid"?"Live":r.status==="pending"?"Checking payment":"Draft"} · ${r.views} views</small></div><button class="btn o" data-id="${r.id}" style="min-height:40px">Edit</button></div>`}).join("")||"<p>No invitations yet.</p>";
   $("mineList").querySelectorAll("button").forEach(b=>b.onclick=()=>{const r=l.find(x=>x.id===b.dataset.id);inv=r;data=r.data;occ=ZH_TPL.find(t=>t.id===data.tpl).occ;local.set({id:inv.id,data});renderOcc();renderTg();fillForm();show("details")})}
-$("newBtn").onclick=()=>{inv=null;data=null;local.set(null);renderOcc();renderTg();show("design")};
+$("newBtn").onclick=()=>{inv=null;data=ZHSample("nikah-blush");local.set(null);quick("nikah")};
 
 /* ---------- start ---------- */
 (async()=>{const q=new URLSearchParams(location.search);const d=local.get();
@@ -475,11 +510,12 @@ $("newBtn").onclick=()=>{inv=null;data=null;local.set(null);renderOcc();renderTg
   else if(d&&d.data){data=d.data;
     if(d.id&&await ensureUser()){const r=await sb.from("inv_invites").select().eq("id",d.id).maybeSingle();if(r.data){inv=r.data;data=r.data.data}}}
   if(!data)data=ZHSample("nikah-blush");
-  occ=ZH_TPL.find(t=>t.id===data.tpl).occ;renderOcc();renderTg();fillForm();show(q.get("tpl")?"details":"design");mini();
+  occ=ZH_TPL.find(t=>t.id===data.tpl).occ;renderOcc();renderTg();fillForm();if(!q.get("tpl")&&!(d&&d.data)&&!q.get("pp"))quick(q.get("occ"));else{show(q.get("tpl")?"details":"design");if(q.get("tpl"))step("start")}mini();
   if(q.get("tpl"))save();
   await ensureUser();ppReturn();})();
 }
 </script>
+<script src="https://zh-apps.zhsurprise.workers.dev/k/step.js?app=invites" defer></script>
 <script src="https://zh-apps.zhsurprise.workers.dev/k/zh-kit.js?app=invites&role=customer&pop=1&accent=%23e2c07a" defer></script>
 </body>
 </html>

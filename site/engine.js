@@ -143,7 +143,7 @@ function body(t,d,L,lang){
   <div class="ch"><button type="button" data-a="yes" aria-pressed="true">${esc(L.yes)}</button><button type="button" data-a="no" aria-pressed="false">${esc(L.no)}</button></div>
   <label class="cl">${esc(L.cnt)}<select name="c">${[1,2,3,4,5,6,7,8].map(n=>`<option>${n}</option>`).join("")}</select></label>
   <label>${esc(L.msgL)}<input name="m" maxlength="300"></label><button class="btn">${esc(L.send)}</button></form><p class="thx" hidden></p></section>`;
-  h+=`<footer>${esc(L.foot)}</footer>`;
+  h+=`<footer><a class="mk" href="https://zh-invites.zhsurprise.workers.dev/?from=invite" target="_blank" rel="noopener">${esc(L.foot)}. Make yours</a></footer>`;
   return h;
 }
 function calGrid(iso,lang){const d=new Date(iso+"T12:00:00"),y=d.getFullYear(),m=d.getMonth(),first=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate();
@@ -221,7 +221,7 @@ section.s{padding:60px 20px;max-width:560px;margin:0 auto;text-align:center}
 .ch button[aria-pressed=true]{background:var(--acc);color:#fff}
 .rs .btn{width:100%;margin-top:4px}
 .thx{font:500 20px/1.5 var(--head);color:var(--acc);padding:20px 0}
-footer{text-align:center;font-size:13px;opacity:.6;padding:30px 0 90px}
+.rf input,.rf select,.rf textarea{box-sizing:border-box;max-width:100%}footer .mk{color:inherit;display:inline-block;padding:14px 18px;text-underline-offset:4px}footer{text-align:center;font-size:14px;opacity:.75;padding:30px 0 90px}
 .wm{position:fixed;z-index:70;bottom:0;left:0;right:0;background:rgba(0,0,0,.72);color:#fff;text-align:center;font:500 13px/1.4 system-ui,sans-serif;padding:8px 12px;pointer-events:none}
 .wmx{position:fixed;inset:0;z-index:69;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='160'%3E%3Ctext x='10' y='90' transform='rotate(-24 110 80)' font-family='sans-serif' font-size='18' font-weight='700' fill='rgba(0,0,0,0.09)'%3EZH INVITES PREVIEW%3C/text%3E%3C/svg%3E")}
 #snd{position:fixed;bottom:16px;inset-inline-end:14px;z-index:60;width:48px;height:48px;border-radius:50%;border:1px solid rgba(0,0,0,.15);background:rgba(255,255,255,.9);display:none;place-items:center;cursor:pointer}
